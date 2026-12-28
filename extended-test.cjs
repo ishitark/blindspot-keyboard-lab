@@ -7,7 +7,7 @@ const { chromium } = require("playwright"),
   });
   const base =
     process.env.WORKSPACE_URL ||
-    require("node:url").pathToFileURL(process.cwd() + "/docs/index.html").href;
+    require("node:url").pathToFileURL(process.cwd() + "/docs/workspace.html").href;
   try {
     const page = await browser.newPage({
       viewport: { width: 1240, height: 900 },

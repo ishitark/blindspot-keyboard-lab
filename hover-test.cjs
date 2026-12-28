@@ -10,7 +10,7 @@ const { chromium } = require("playwright"),
     page.setDefaultTimeout(4000);
     const root =
       process.env.WORKSPACE_URL ||
-      require("node:url").pathToFileURL(process.cwd() + "/docs/index.html")
+      require("node:url").pathToFileURL(process.cwd() + "/docs/workspace.html")
         .href;
     const url = new URL(root);
     url.hash = "hover";

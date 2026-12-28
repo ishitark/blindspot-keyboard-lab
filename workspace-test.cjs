@@ -12,7 +12,7 @@ const { chromium } = require("playwright"),
     p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(
       process.env.WORKSPACE_URL ||
-        require("node:url").pathToFileURL(process.cwd() + "/docs/index.html")
+        require("node:url").pathToFileURL(process.cwd() + "/docs/workspace.html")
           .href,
     );
     await p.evaluate(() => document.fonts.ready);

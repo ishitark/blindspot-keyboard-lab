@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const nav = fs
-  .readFileSync("docs/index.html", "utf8")
+  .readFileSync("docs/workspace.html", "utf8")
   .match(/<nav>[\s\S]*?<\/nav>/)[0];
 for (const [source, target] of [
   ["BlindSpot.html", "replay.html"],
@@ -8,7 +8,10 @@ for (const [source, target] of [
 ]) {
   const sourceHTML = fs.readFileSync(source, "utf8");
   const header = nav
-    .replace('class="current" href="./" aria-current="page"', 'href="./"')
+    .replace(
+      'class="current" href="workspace.html" aria-current="page"',
+      'href="workspace.html"',
+    )
     .replace(
       'href="' + target + '"',
       'class="current" aria-current="page" href="' + target + '"',

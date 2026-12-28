@@ -1,0 +1,30 @@
+name: Keyboard test report
+description: Share a reproducible keyboard problem or report your experience with BlindSpot.
+title: "[Keyboard] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report will be public. Use a minimal example. Omit private URLs, personal data, source files and credentials."
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did you test?
+      options:
+        - BlindSpot challenge
+        - HTML inspector
+        - Public open-source interface
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and input method
+      placeholder: Firefox, keyboard only
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you try, and what happened?
+      description: Include the starting control, key sequence, expected result and actual focus destination.
+    validations:
+      required: true

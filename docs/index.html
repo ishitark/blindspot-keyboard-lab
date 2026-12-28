@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try a broken check-in button, restore keyboard activation, and inspect your own HTML locally."
+      content="Try the keyboard challenge. Can you delete the middle task with Shift+Tab after an AI fix?"
     />
-    <title>BlindSpot — Keyboard accessibility workspace</title>
+    <title>BlindSpot — Test the AI repair</title>
     <link rel="stylesheet" href="assets/app.css" />
-    <script defer src="assets/inspector.js"></script>
-    <script defer src="assets/app.js"></script>
+    <script defer src="assets/challenge.js"></script>
+    <link rel="stylesheet" href="assets/challenge.css" />
   </head>
   <body>
     <header>
@@ -32,7 +32,8 @@
           >BlindSpot</a
         >
         <div class="links">
-          <a class="current" href="./" aria-current="page">Workspace</a
+          <a class="current" aria-current="page" href="./">Challenge</a>
+          <a href="workspace.html">Workspace</a
           ><a href="study.html">Field study</a
           ><a href="replay.html">Replay lab</a
           ><a href="audit.html">Benchmarks</a
@@ -44,270 +45,155 @@
       </nav>
     </header>
     <main>
-      <div class="row lead">
+      <div class="hero">
         <div>
-          <div class="eyebrow"><i></i> KEYBOARD ACCESSIBILITY</div>
-          <h1>Does your UI work without a mouse?</h1>
-          <p>
-            Try the check-in flow or inspect an HTML file. Your code stays in
-            this browser.
-          </p>
-        </div>
-        <button class="primary" id="open">
-          <span aria-hidden="true">↑</span> Inspect my HTML
-        </button>
-      </div>
-      <div class="row bar">
-        <div class="tabs">
-          <button id="sample" aria-pressed="true">Flight check-in</button
-          ><button id="mine" aria-pressed="false">My HTML</button>
-        </div>
-        <div class="tools">
-          <button id="print">Print report</button
-          ><button id="restart">↻ Reset</button
-          ><button id="export" aria-label="Download JSON report">
-            ↓ Report
-          </button>
-        </div>
-      </div>
-      <div class="grid">
-        <section class="left">
-          <div class="row sectionbar">
-            <b id="previewTitle">Live preview</b
-            ><span class="meta" id="type">INTERACTIVE SAMPLE</span>
+          <div class="kicker">
+            <i></i> KEYBOARD CHALLENGE &nbsp; / &nbsp; 01
           </div>
-          <div id="demo">
-            <div class="ticket">
-              <div class="art">
-                <svg
-                  class="sky"
-                  viewBox="0 0 520 200"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="sunset" x2="0" y2="1">
-                      <stop stop-color="#242d85" />
-                      <stop offset=".38" stop-color="#6959cd" />
-                      <stop offset=".76" stop-color="#f69591" />
-                      <stop offset="1" stop-color="#ffcd9e" />
-                    </linearGradient>
-                    <linearGradient id="ridge" x2="0.5" y2="1">
-                      <stop stop-color="#654ba6" />
-                      <stop offset="1" stop-color="#272458" />
-                    </linearGradient>
-                  </defs>
-                  <path fill="url(#sunset)" d="M0 0H520V200H0Z" />
-                  <circle cx="381" cy="139" r="47" fill="#ffdcac" />
-                  <path
-                    fill="#edb3c3"
-                    opacity=".35"
-                    d="M0 100L91 97 155 99 0 103M391 90l129-6v7M198 113l158-4-53 5z"
-                  />
-                  <path
-                    fill="#ac72ac"
-                    d="M0 132l90-33 40 23 20-4 30 12 50-28 39 18 23-4 44 23 19-5 39 9 41-23 26 5 59-26v101H0"
-                  />
-                  <path
-                    fill="#7853a3"
-                    d="M0 145l89-28 69 31 51-23 22 7 25-5 40 19 54 4 58-13 35 5 77-32v90H0"
-                  />
-                  <path
-                    fill="url(#ridge)"
-                    d="M0 113l26 20 23-6 63 32 32-9 42 10 51-17 45 18 53 5 49-12 17 5 38-21 37 6 44-26v82H0"
-                  />
-                  <path
-                    fill="#212051"
-                    d="M0 153l59-10 43 17 41-3 130 30 103-8 68-22 22 3 54-17v57H0"
-                  />
-                  <path
-                    fill="none"
-                    stroke="white"
-                    stroke-width="1.3"
-                    stroke-dasharray="4 5"
-                    d="M110 90Q251 6 410 90"
-                  />
-                  <g transform="translate(258 47) rotate(2)">
-                    <path
-                      fill="white"
-                      d="M-18-2l4-7h3l1 6 7-1-6-15h4L6-4h9q9 4 0 7H6L-5 18h-4l6-15-7-1-1 6h-3z"
-                    />
-                  </g>
-                </svg>
-                <div class="route">
-                  <div><strong>DEL</strong><span>New Delhi</span></div>
-                  <div><strong>BLR</strong><span>Bengaluru</span></div>
-                </div>
-              </div>
-              <div class="inner">
-                <div class="journey">
-                  <div>FLIGHT<b>BS 204</b></div>
-                  <div>GATE<b>14A</b></div>
-                  <div>SEAT<b>08F</b></div>
-                  <div>BOARDING<b>18:35</b></div>
-                </div>
-                <div id="receipt" hidden>
-                  <div class="successIcon" aria-hidden="true">✓</div>
-                  <div>
-                    <strong>Boarding pass ready</strong>
-                    <div>Demo flight · Seat 08F</div>
-                  </div>
-                  <div class="barcode" aria-hidden="true"></div>
-                </div>
-                <button id="check">
-                  Check in <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
-            <div id="live" role="status" aria-atomic="true">
-              Click <b>Check in</b>, then press <kbd>Enter</kbd> on the same
-              button.
-            </div>
-            <a class="noKeyboard" href="study.html"
-              >No keyboard? Step through a recorded test →</a
+          <h1>Can you reach <em>Delete?</em></h1>
+          <p>A suggested fix passed every forward test. Try going backwards.</p>
+        </div>
+        <svg class="keys" viewBox="0 0 410 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="edge" x2="0" y2="1">
+              <stop stop-color="#c3b6ff" />
+              <stop offset="1" stop-color="#6257b7" />
+            </linearGradient>
+            <linearGradient id="top" x2=".4" y2="1">
+              <stop stop-color="#fbfaff" />
+              <stop offset="1" stop-color="#c6bbff" />
+            </linearGradient>
+            <linearGradient id="lime" x2=".6" y2="1">
+              <stop stop-color="#ecffbe" />
+              <stop offset="1" stop-color="#a9ec66" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#afa2f8">
+            <ellipse
+              cx="208"
+              cy="95"
+              rx="194"
+              ry="54"
+              transform="rotate(-13 208 95)"
+              stroke-dasharray="4 6"
+            />
+            <path d="M24 50h16m-8-8v16M363 132h24m-12-12v24" stroke-width="2" />
+          </g>
+          <g transform="translate(45 69) rotate(-12)" fill="#211f3d">
+            <rect
+              y="12"
+              width="168"
+              height="86"
+              rx="17"
+              fill="url(#edge)"
+              stroke="#372975"
+              stroke-width="3"
+            />
+            <rect
+              width="168"
+              height="84"
+              rx="16"
+              fill="url(#top)"
+              stroke="#fff"
+              stroke-width="2"
+            />
+            <path
+              d="M19 43l15-16 15 16h-9v12H28V43Z"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="3"
+              style="color: #211f3d"
+            />
+            <text x="64" y="53" font-size="30" font-weight="800">Shift</text>
+          </g>
+          <g transform="translate(226 26) rotate(8)" fill="#192616">
+            <rect
+              y="13"
+              width="136"
+              height="90"
+              rx="17"
+              fill="#689948"
+              stroke="#344929"
+              stroke-width="3"
+            />
+            <rect
+              width="136"
+              height="88"
+              rx="16"
+              fill="url(#lime)"
+              stroke="#edffdf"
+              stroke-width="2"
+            />
+            <path
+              d="M18 31v24m4-12h27m-10-10 10 10-10 10m15-22v24"
+              stroke="#22301a"
+              stroke-width="3"
+              fill="none"
+            />
+            <text x="65" y="54" font-size="28" font-weight="800">Tab</text>
+          </g>
+          <path fill="#bcfa86" d="M198 5l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z" />
+        </svg>
+      </div>
+      <div class="lab">
+        <section class="tasks" aria-labelledby="goal">
+          <div class="row">
+            <span class="mono">01 / LIVE SANDBOX</span
+            ><button id="reset">↻ Reset</button>
+          </div>
+          <h2 id="goal">Delete “Book a desk”</h2>
+          <p>Keep the other two tasks. Choose a repair, then try it.</p>
+          <div class="modes" role="group" aria-label="Repair approach">
+            <button data-mode="original" aria-pressed="false">Original</button>
+            <button data-mode="focus" aria-pressed="true">AI patch</button>
+            <button data-mode="fixed" aria-pressed="false">Full repair</button>
+          </div>
+          <div id="list" data-mode="focus"></div>
+          <button id="start">
+            Start here <span>then press <kbd>Shift</kbd> + <kbd>Tab</kbd></span>
+          </button>
+          <div id="notice" role="status" aria-atomic="true"></div>
+        </section>
+        <section class="trace" aria-labelledby="traceTitle">
+          <div class="row">
+            <span class="mono">02 / FOCUS PATH</span
+            ><span class="indicator"
+              ><i></i> <span id="kind">Guided preview</span></span
             >
           </div>
-          <div id="source" hidden>
-            <div class="row filebar">
-              <b id="filename"></b><button id="replace">Replace file</button>
-            </div>
-            <div class="miniTabs">
-              <button id="showCode" aria-pressed="true">Source</button
-              ><button id="showRoute" aria-pressed="false">Tab order</button
-              ><button id="showChanges" aria-pressed="false">Edits</button>
-            </div>
-            <pre id="lines" tabindex="0" aria-label="Source extract"></pre>
-            <div id="route" hidden>
-              <p>
-                Estimated order from HTML. CSS, dynamic behavior and managed
-                widgets can change the actual path.
-              </p>
-              <div class="row jump">
-                <button id="prevStep" aria-label="Previous control">←</button
-                ><span class="meta" id="position"></span
-                ><button id="nextStep" aria-label="Next control">→</button>
-              </div>
-              <div id="map" role="list" aria-label="Focus order"></div>
-              <p id="stepDesc" role="status"></p>
-            </div>
-            <div id="changes" hidden></div>
-            <p>
-              Source only. Styles, scripts and network requests are never run.
-            </p>
-          </div>
-        </section>
-        <section class="right">
-          <div class="row sectionbar">
-            <b>Audit results</b><span class="meta" id="summary"></span>
-          </div>
-          <div class="body">
-            <div class="row">
-              <span class="pill" id="pill"></span
-              ><span class="meta" id="line"></span>
-            </div>
-            <h2 id="issue"></h2>
-            <p id="desc"></p>
-            <div id="signals">
-              <div>Mouse click<b id="clickState">Try click</b></div>
-              <div>Enter<b id="enterState">Try Enter</b></div>
-              <div>Space<b id="spaceState">Try Space</b></div>
-            </div>
-            <div id="choices" hidden></div>
-            <div class="row jump" id="pages" hidden>
-              <button id="prev" aria-label="Previous findings">←</button
-              ><span id="pageTitle" class="meta"></span
-              ><button id="next" aria-label="Next findings">→</button>
-            </div>
-            <div id="fill" hidden>
-              <label id="fieldTitle" for="replacement"></label
-              ><input
-                type="text"
-                maxlength="180"
-                id="replacement"
-                autocomplete="off"
-              /><label id="decorativeField"
-                ><input type="checkbox" id="decorative" /> This image is
-                decorative</label
-              >
-            </div>
-            <div id="bothWays" hidden>
-              <label
-                ><input type="checkbox" id="alwaysShow" /> Keep visible for Tab
-                and Shift+Tab</label
-              >
-              <a href="study.html#reverse">Compare paths ↗</a>
-            </div>
-            <div id="diffbox">
-              <div class="row codebar">
-                <span id="diffTitle">Proposed change</span
-                ><span id="language">HTML</span>
-              </div>
-              <pre id="diff"></pre>
-            </div>
-            <div class="actions">
-              <button class="primary" id="fix"></button
-              ><button id="undo" hidden>Undo</button
-              ><button id="save" hidden>↓ HTML</button>
-            </div>
-            <div id="message" role="status" aria-atomic="true"></div>
-            <div id="historyRow" class="historyRow" hidden>
-              <div class="row">
-                <b>Session evidence</b><button id="share">Copy summary</button>
-              </div>
-              <div id="events"></div>
-            </div>
+          <h2 id="traceTitle">Follow the keyboard</h2>
+          <p id="note">
+            The AI patch shows Delete only after focus enters a row.
+          </p>
+          <div id="timeline"></div>
+          <button id="preview">▶ &nbsp; Replay reverse path</button>
+          <div class="pair">
+            <button id="upgrade">Try full repair →</button
+            ><a href="workspace.html">Inspect HTML ↗</a>
           </div>
         </section>
       </div>
-      <a class="feature" href="study.html">
-        <span class="meta">FIELD STUDY · TODOMVC</span>
-        <b>Why did the mouse pass but the keyboard miss Delete?</b>
-        <span class="featureResult"
-          >0/6 → 6/6 <span aria-hidden="true">↗</span></span
-        >
-      </a>
-      <div class="row foot">
+      <div class="evidence">
         <div>
-          <b>Go deeper</b> <a href="replay.html">12 recorded experiments ↗</a>
-          <a href="studio.html#history">Irys history ↗</a>
+          <span class="mono">TODOMVC / FIELD STUDY</span>
+          <h2>Same bug. Two browsers.</h2>
+          <p>
+            Compare 24 recorded routes in Chromium and Firefox. The live
+            challenge above is a simplified reproduction.
+          </p>
         </div>
-        <a
-          href="https://github.com/ishitark/blindspot-keyboard-lab#verify-a-repair-without-changing-the-input"
-          >Run local AI repairs ↗</a
-        >
+        <a href="study.html#reverse">Explore the evidence ↗</a>
       </div>
+      <footer>
+        <a
+          href="https://github.com/ishitark/blindspot-keyboard-lab/blob/main/research/orca.md"
+          >Read the Orca screen reader test ↗</a
+        ><a href="workspace.html#hover">Try the CSS inspector →</a
+        ><a
+          href="https://github.com/ishitark/blindspot-keyboard-lab/issues/new?template=keyboard-case.yml"
+          >Share a reproducible case ↗</a
+        >
+      </footer>
     </main>
-    <div id="paper" hidden></div>
-    <dialog id="modal" aria-labelledby="dialogtitle">
-      <form id="loader">
-        <div class="row">
-          <h2 id="dialogtitle">Inspect your HTML</h2>
-          <button type="button" id="close" aria-label="Close">×</button>
-        </div>
-        <p>
-          Drop in a UTF-8 file or paste HTML with embedded CSS. We check the
-          source locally without rendering it. Up to 500 KB.
-        </p>
-        <label class="drop"
-          >Choose an HTML file<input
-            type="file"
-            id="file"
-            accept=".html,.htm,text/html" /></label
-        ><label for="input">Or paste markup</label
-        ><textarea
-          id="input"
-          rows="7"
-          placeholder='&lt;button tabindex="-1"&gt;Continue&lt;/button&gt;'
-        ></textarea>
-        <div id="error" role="alert"></div>
-        <div class="row">
-          <div class="examples">
-            <button type="button" id="example">Form example</button
-            ><button type="button" id="hoverExample">Hover example</button>
-          </div>
-          <button class="primary">Inspect markup →</button>
-        </div>
-      </form>
-    </dialog>
   </body>
 </html>

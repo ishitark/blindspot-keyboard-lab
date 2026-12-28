@@ -1,8 +1,14 @@
-# BlindSpot · Would your tests catch a broken keyboard interaction?
+# BlindSpot · Can you reach Delete?
 
-[Field study](https://ishitark.github.io/blindspot-keyboard-lab/study.html) · [Try a live repair](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Inspect HTML](https://ishitark.github.io/blindspot-keyboard-lab/) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Watch the narrated demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
+An AI-generated CSS change passed six forward keyboard trials. Shift+Tab still skipped the button. BlindSpot lets you reproduce the failure, compare repairs and check which task receives focus after deletion.
 
-A dialog opens. Escape does nothing. A scan still reports zero violations. BlindSpot lets you replay the failure and copy a Playwright assertion that distinguishes the working and broken versions.
+**[Play the keyboard challenge](https://ishitark.github.io/blindspot-keyboard-lab/)** · [Compare the real browser runs](https://ishitark.github.io/blindspot-keyboard-lab/study.html#reverse) · [Inspect HTML locally](https://ishitark.github.io/blindspot-keyboard-lab/workspace.html) · [Read the Orca transcript](research/orca.md)
+
+Choose **Start here** and press Shift+Tab twice. Switch to **Full repair**, choose **Start here** again, press Shift+Tab three times and hit Enter. Without a keyboard, select **Replay reverse path**.
+
+[![BlindSpot keyboard challenge showing the AI patch skipping the middle Delete button](docs/assets/challenge.png)](https://ishitark.github.io/blindspot-keyboard-lab/)
+
+[Repair studio](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Benchmark evidence](evidence.json)
 
 ## One real failure, from reproduction to retest
 
@@ -18,9 +24,15 @@ Irys Workbench reviewed the public single-task results and recommended multi-tas
 
 ### How Irys is used
 
-BlindSpot uses [Irys Stateful Swarms](https://github.com/dl1683/irys-stateful-swarms) through its local Blackboard package. The [study recorder](research/record.mjs) links source observations, a local Qwen recommendation and verified outcomes as three typed entries. Inspect the [Irys evidence links](docs/study-evidence.json) and [model prompt and Chromium results](docs/model-validation.json). The [history module](memory.mjs) compares repeated project audits, and the [lab recorder](publish-local.mjs) preserves each interaction experiment. The optional model runs separately in Ollama. No hosted account, paid API or inference server is required to reproduce the browser checks.
+BlindSpot uses [Irys Stateful Swarms](https://github.com/dl1683/irys-stateful-swarms) through its local Blackboard package. The [study recorder](research/record.mjs) links source observations, a local Qwen recommendation and verified outcomes and the reverse-navigation counterexample as four linked entries. Inspect the [Irys evidence links](docs/study-evidence.json) and [model prompt and Chromium results](docs/model-validation.json). The [history module](memory.mjs) compares repeated project audits, and the [lab recorder](publish-local.mjs) preserves each interaction experiment. The optional model runs separately in Ollama. No hosted account, paid API or inference server is required to reproduce the browser checks.
 
-## Try it in 20 seconds
+## Try the challenge
+
+Select **AI patch**, activate **Start here** and move the pointer away from the list. Press Shift+Tab twice. The middle checkbox receives focus after its Delete button has already been skipped. Select **Full repair**, activate **Start here** again and press Shift+Tab three times, then Enter. Focus moves to the next remaining checkbox. The guided replay illustrates the path without requiring a keyboard. Only live focus events measure your own interaction.
+
+The [Orca test](research/orca.md) checks generated screen reader announcements in Firefox. Run `node challenge-test.cjs` for Chromium or add `--firefox` for Firefox. [Share a keyboard case](https://github.com/ishitark/blindspot-keyboard-lab/issues/new?template=keyboard-case.yml) with a public minimal reproduction.
+
+## Try the [flight workspace](https://ishitark.github.io/blindspot-keyboard-lab/workspace.html)
 
 1. Click **Check in**, then press Enter while the button has focus.
 2. Select **Apply fix & retest** and press Enter again. The workspace will confirm a paired result only if you first observed the blocked key.
