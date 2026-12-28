@@ -51,7 +51,7 @@
             <i></i> KEYBOARD CHALLENGE &nbsp; / &nbsp; 01
           </div>
           <h1>Can you reach <em>Delete?</em></h1>
-          <p>A suggested fix passed every forward test. Try going backwards.</p>
+          <p>An AI fix passed six forward tests. Try it in reverse.</p>
         </div>
         <svg class="keys" viewBox="0 0 410 180" aria-hidden="true">
           <defs>
@@ -172,6 +172,106 @@
             ><a href="workspace.html">Inspect HTML ↗</a>
           </div>
         </section>
+      </div>
+      <section id="session" class="session" aria-labelledby="sessionTitle">
+        <div class="row">
+          <div>
+            <span class="mono">YOUR SESSION · LOCAL ONLY</span>
+            <h2 id="sessionTitle">What happened on this device?</h2>
+          </div>
+          <button id="clearRun">Clear session</button>
+        </div>
+        <p id="sessionIntro">
+          Each column shows your latest reverse attempt from Start here with all
+          three tasks. Replay and pointer clicks don’t count. Reset restores the
+          tasks. Clear session erases the results.
+        </p>
+        <div class="results">
+          <div>
+            <strong>AI patch</strong
+            ><span id="observed">No reverse attempt yet</span>
+          </div>
+          <div>
+            <strong>Full repair</strong
+            ><span id="repaired">No reverse attempt yet</span>
+          </div>
+          <div>
+            <strong>Focus after deletion</strong
+            ><span id="landing">No verified deletion yet</span>
+          </div>
+        </div>
+        <details id="review">
+          <summary>Review this session and give feedback</summary>
+          <p>
+            Participation is optional. BlindSpot keeps these results in memory
+            until you clear them or reload. No typing history, names or device
+            identifiers are included. You decide whether to share anything.
+          </p>
+          <div class="answers">
+            <label
+              >What best describes your experience?<select
+                autocomplete="off"
+                id="experience"
+              >
+                <option>Prefer not to say</option>
+                <option>I build interfaces</option>
+                <option>I test interfaces</option>
+                <option>I use the web</option>
+                <option>I work on BlindSpot</option>
+              </select></label
+            >
+            <label
+              >What was hardest?<select autocomplete="off" id="difficulty">
+                <option>Not answered</option>
+                <option>Knowing where to start</option>
+                <option>Reaching Delete</option>
+                <option>Following the focus path</option>
+                <option>Understanding the repair</option>
+                <option>Using the controls on my device</option>
+                <option>Nothing was difficult</option>
+                <option>Something else</option>
+              </select></label
+            >
+            <label
+              >Would you use this in your work?<select
+                autocomplete="off"
+                id="intent"
+              >
+                <option>Not answered</option>
+                <option>Yes</option>
+                <option>Maybe</option>
+                <option>No</option>
+                <option>Not applicable</option>
+              </select></label
+            >
+          </div>
+          <label for="receiptText">Review your report</label
+          ><textarea id="receiptText" readonly rows="9"></textarea>
+          <div class="share">
+            <button id="copyRun">Copy report</button
+            ><button id="issueRun">Open GitHub draft ↗</button
+            ><span id="copyStatus" role="status"></span>
+          </div>
+          <p>
+            Opening a draft sends the report above to GitHub. Publishing there
+            is a separate step and makes your username and report public. Leave
+            out private information. You can also copy the report and keep it
+            offline.
+          </p>
+        </details>
+      </section>
+      <div class="evidence">
+        <div>
+          <span class="mono">PLAYWRIGHT / REGRESSION TEST</span>
+          <h2>Catch the same bug in CI.</h2>
+          <p>
+            From a project with Playwright and Chromium installed, run
+            <code>node reverse-delete.cjs</code>. Add <code>--ai</code> to
+            reproduce the failure. The test runs on this sandbox. Adapt the
+            locators for your own test data.
+          </p>
+        </div>
+        <a href="reverse-delete.cjs" download>Download test ↓</a>
       </div>
       <div class="evidence">
         <div>

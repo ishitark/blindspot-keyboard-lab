@@ -416,3 +416,92 @@ body :focus-visible {
     }
   }
 }
+.session {
+  margin-top: 22px;
+  padding: 26px 30px;
+  background: #20213e;
+  border: 1px solid #414263;
+  border-radius: 20px;
+}
+.session .row,
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.session h2 {
+  margin: 6px 0 0;
+  letter-spacing: -0.6px;
+}
+.session p {
+  color: #d7d7eb;
+  max-width: 840px;
+}
+.session .mono {
+  color: #c3bafa;
+}
+.results,
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.results div {
+  border-left: 2px solid #8475da;
+  padding: 2px 12px;
+}
+.results span {
+  display: block;
+  color: #c9c8e5;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.results .recorded,
+.session summary {
+  color: #c4fa93;
+}
+.session summary {
+  cursor: pointer;
+  font-weight: 750;
+  padding: 20px 0 0;
+}
+.session button {
+  background: #333453;
+  color: white;
+  border-color: #626489;
+}
+.session button:hover {
+  background: #4b4873;
+}
+.session select,
+.session textarea {
+  width: 100%;
+  display: block;
+  color: #1c1a39;
+  background: #fafaff;
+  font: inherit;
+  border: 1px solid #cccced;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 8px 0 16px;
+}
+.session textarea {
+  font: 14px/1.6 Plex;
+  resize: vertical;
+}
+#copyRun {
+  background: #bef892;
+  color: #1a271a;
+}
+@media (max-width: 800px) {
+  .results,
+  .answers {
+    grid-template-columns: 1fr;
+  }
+  .session {
+    padding: 18px;
+  }
+  .session h2 {
+    font-size: 21px;
+  }
+}

@@ -10,6 +10,23 @@ Choose **Start here** and press Shift+Tab twice. Switch to **Full repair**, choo
 
 [Repair studio](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Benchmark evidence](evidence.json)
 
+## Use it in a frontend pull request
+
+For frontend maintainers reviewing a change to row actions, a click test can miss keyboard regressions. Run the [standalone check](docs/reverse-delete.cjs) in this checkout with Playwright Chromium installed. It defaults to the public sandbox and uses disposable tasks.
+
+```sh
+node docs/reverse-delete.cjs --ai   # expected failure before Enter
+node docs/reverse-delete.cjs        # full repair passes
+```
+
+Import `checkReverseDelete` into your own test, pass locators for a seeded list and adjust the expected task names and number of key presses. Use a test environment with disposable data. The check presses Enter once the intended button has focus. The inspector's CSS edits alone do not implement focus recovery.
+
+## Evidence and limits
+
+An earlier [WordPress Gutenberg report](https://github.com/WordPress/gutenberg/issues/24862) describes a hover-only control and unexpected keyboard order. The [TodoMVC specification](https://github.com/tastejs/todomvc/blob/master/app-spec.md) describes revealing removal on hover. These sources help explain the problem. Neither is feedback on BlindSpot.
+
+The [session panel](https://ishitark.github.io/blindspot-keyboard-lab/#session) summarizes the latest reverse attempt for each repair in memory. It checks the starting point, focus transitions, activation and resulting state. Preview and pointer clicks alone cannot complete a keyboard route. Reloading or clearing the session removes the report. Sharing through GitHub is optional and public. Browser automation can also produce these reports. Count only independently confirmed participants, keep author tests separate, and record incomplete attempts and negative feedback. No independent participant results are claimed in this release.
+
 ## One real failure, from reproduction to retest
 
 We ran unmodified TodoMVC builds for JavaScript ES5 and jQuery. Mouse deletion passed 6/6 trials. Keyboard deletion passed 0/6. Showing Delete when its row contains focus raised keyboard deletion to 6/6, while mouse deletion and checkbox completion stayed at 6/6. These two builds share CSS. This is one reproducible pattern, not an estimate of how often developers make this mistake.
