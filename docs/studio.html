@@ -231,6 +231,25 @@
       font-size: 14px;
       margin-right: 8px;
     }
+    #events {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #events div {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    @media (max-width: 400px) {
+      #events {
+        gap: 4px;
+      }
+      #events div {
+        padding: 6px 4px;
+        font-size: 13px;
+      }
+      #events b {
+        font-size: 12px;
+      }
+    }
   </style>
   <main>
     <nav>

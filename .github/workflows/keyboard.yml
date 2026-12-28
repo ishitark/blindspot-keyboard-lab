@@ -25,3 +25,4 @@ jobs:
           node check.cjs examples/fixed.html
 
       - run: npm run test:repair && node studio-test.cjs
+      - run: node widths.cjs
