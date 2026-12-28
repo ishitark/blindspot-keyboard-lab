@@ -1,0 +1,76 @@
+# BlindSpot · Would your tests catch a broken keyboard interaction?
+
+[Try the keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/) · [Watch the 83-second demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
+
+A dialog opens. Escape does nothing. A scan still reports zero violations. BlindSpot lets you replay the failure and copy a Playwright assertion that distinguishes the working and broken versions.
+
+## Check your own buttons
+
+Use Node 22+ and a trusted, self-contained local HTML file.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run check -- examples/fixed.html
+npm run check -- examples/broken.html
+```
+
+The broken example intentionally returns 1. Replace its path with your own file. The checker compares mouse, Enter and Space click events for visible enabled native buttons. It uses up to 100 Tab presses per target. Exit 0 means matching activation, 1 means review, and 2 means an input or execution error. Network requests are blocked. This tool executes page scripts, so only run it on your own trusted test fixtures. It cannot confirm downstream business outcomes or handle multi-page flows.
+
+## Reproduce the experiment
+
+Run `npm run lab && npm run smoke`. Use `node site.cjs` to refresh the static pages after regenerating both reports. CI also runs the five-suite experiment below.
+
+| Source | Planted faults | Flagged by axe | Distinguished by targeted assertions |
+|---|---:|---:|---:|
+| Synthetic interactions | 10 | 1 | 10 |
+| GitHub web components in a local harness | 2 | 0 | 2 |
+
+The second group uses [GitHub Tab Container](https://github.com/github/tab-container-element) 4.9.0 and [GitHub Details Dialog](https://github.com/github/details-dialog-element) 3.1.4. The host page intercepts ArrowRight or Escape. The unmodified components passed. These are **deliberate integration faults**, not bug reports against GitHub. See [the component harness](components.cjs).
+
+Each targeted test has a hand-specified outcome. The examples were chosen to exercise interaction behavior, so the comparison is not an estimate of real-world detection rates. Run automated scans alongside interaction and assistive-technology testing.
+
+## Explore the replay
+
+Open BlindSpot.html offline. Select Dismiss a dialog, then Replay. Watch Escape close only the original. Switch to Announce expansion to see identical-looking panels report different states. Download the evidence or copy a check into a Playwright script with Node strict assert and its matching fixture loaded.
+
+After the installation steps below, run npm run lab and node smoke.cjs. Run the lab again to compare runs. Project code is licensed under Apache-2.0. Dependencies retain their own licenses.
+
+The ten hand-authored scenarios in journeys.cjs each have one fault, a key sequence and an expected outcome. lab.cjs captures Chromium frames after each key, scans with axe before and after, then reloads and verifies the generated assertion separately. A run stops if the assertion fails on the control or passes on its mutation. evidence.json contains measured outcomes and scan rule IDs. The HTML embeds recorded frames. Test generation and repair tips are deterministic.
+
+Axe flagged the unnamed button. Nine interaction or state changes produced no axe violations at either checkpoint. All ten targeted checks distinguished their paired fixtures. These selected cases favor interaction tests. They cannot establish prevalence or WCAG compliance. No screen reader or human usability tests were conducted. The name metric counts matches and focus uses focused text.
+
+## Local memory
+
+publish-local.mjs uses the Irys Stateful Swarms Blackboard package (@iqidis/blackboard-mcp 0.2.4) through its store and logic modules. Each run stores a document and one observation per case linked to predecessors by title. The report compares scan IDs and outcomes, not pixels. State lives under .blackboard/blindspot-lab in the current folder or CLAUDE_PROJECT_DIR when set. Keep it private. The HTML carries a snapshot of local run history. Fresh installations start their own history. No hosted API is needed.
+
+## Original test-suite audit
+
+Would your tests notice if a keyboard user could no longer start an application?
+
+Open report.html directly in a browser. Select the first Enter cell. Tab to Original and press Enter, then repeat on Broken. Try clicking Broken. Inspect the generated check. Select the final row to see the stronger suite.
+
+## Run locally
+
+Use Node 22 or later with npm. From this folder run
+
+    npm ci
+    npx playwright install chromium
+    npm test
+    npm run verify
+
+Alternatively set CHROME to a compatible Chromium executable. Initial dependency downloads require internet access. The benchmark requires no account, API key, model or hosted service. Use a regular non-root account.
+
+## What the numbers mean
+
+One synthetic grant form, five cumulative test suites, five changes per suite. These are 25 comparisons on a single fixture. Each row includes a mouse click and an axe-core scan before activation. Subsequent rows add sequential focus, Enter activation, Space activation and a status role check, in that order. A defect is missed if all existing checks pass. Compare rows to see the marginal effect of each added check. The result is scoped to these five changes. No general accessibility score is implied.
+
+The runner first requires a passing clean baseline. Each mutation runs on a fresh document. It suppresses Enter or Space, removes the button from tab order, clears its name or strips status semantics. Each generated assertion must pass on the clean fixture and fail on the corresponding variant. Infrastructure exceptions stop the audit. results.json contains per-run evidence. verify.cjs replays the generated checks on clean fixtures. The interactive buttons in the report illustrate the selected keyboard failure.
+
+## Try your own fixture
+
+Copy cases.cjs to local.cjs and edit the exported array. Run node audit.cjs local.cjs from this folder. This replaces the report, raw results and generated checks. Back them up first. Give each case a suite label, inline html, exact button name, selector, status selector and expected result text. An optional async test(page) must return true on success or false on a detected failure. Use trusted code only. The module runs as local Node code. Browser network requests are blocked during fixture runs.
+
+This prototype expects a native text button as the first tab stop, synchronous action and a dedicated status element. It does not import arbitrary repositories, test screen readers, certify WCAG compliance or automatically fix a site. Generated checks use deterministic templates. No AI service or Irys integration is claimed. Review generated code before reuse.
+
+The report is self-contained. For private projects inspect all generated files before sharing because they can contain fixture source and test data.

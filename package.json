@@ -1,0 +1,21 @@
+{
+  "name": "blindspot-local",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "test": "node audit.cjs",
+    "verify": "node verify.cjs",
+    "lab": "node lab.cjs && node publish-local.mjs",
+    "check": "node check.cjs",
+    "smoke": "node smoke.cjs"
+  },
+  "dependencies": {
+    "@iqidis/blackboard-mcp": "0.2.4",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@github/details-dialog-element": "3.1.4",
+    "@github/tab-container-element": "4.9.0"
+  }
+}

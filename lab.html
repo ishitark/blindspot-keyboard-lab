@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BlindSpot — Keyboard lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;background:#f2f4f7;color:#17243a}main{max-width:1250px;margin:auto;padding:20px 3%}nav,.row,header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:0 0 16px;border-bottom:1px solid #cfd6e0}strong{font-size:23px;letter-spacing:-1px}strong:before{content:'◉';color:#5059de;padding-right:9px}small{font:bold 12px monospace;letter-spacing:.5px}header{margin:22px 0}h1,h2,p{margin:0}h1{font-size:clamp(26px,3.4vw,43px);letter-spacing:-1.5px}p,footer{color:#536175}button,select{font:600 14px system-ui;cursor:pointer;border:1px solid #cad2dd;background:white;border-radius:8px;color:inherit;padding:10px 14px}button:hover{background:#e7efff}button:focus-visible,select:focus-visible{outline:3px solid #bd4e12;outline-offset:2px}button:disabled{opacity:.5}#play{background:#434cd1;color:white;border:0;min-width:110px}.layout{display:grid;grid-template-columns:242px 1fr;gap:18px}section,aside{background:#fff;border:1px solid #dce1e9;border-radius:16px;padding:18px;min-width:0}aside{padding:13px}aside button{font-size:13px;display:block;text-align:left;width:100%;border:0;padding:9px 8px;margin:4px 0}aside button[aria-pressed=true]{background:#e8ebff;color:#3035aa}aside small{display:block;padding:6px 9px}aside button span{font:12px monospace;color:#475772;margin-right:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}.panel{border:1px solid #d3dce6;border-radius:11px;overflow:hidden;min-width:0}.panel div{padding:10px 12px;font-size:13px;font-weight:600}.panel small{display:block;padding:10px 12px;background:#d7f5eb;color:#145748}.panel+.panel small{background:#ffe4d8;color:#883615}img{width:100%;display:block}#steps{display:flex;gap:5px;flex-wrap:wrap}#steps button{font:13px monospace;padding:8px}#steps [aria-pressed=true]{background:#17243a;color:white}.notes{background:#f1f4fc;border-radius:10px;padding:14px;margin:16px 0}.notes p{margin-top:5px}summary{cursor:pointer;font-weight:650;padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17243a;color:#e2efff;padding:16px;border-radius:10px}footer{font-size:13px;margin:18px 0}.stat{background:#182743;color:#fff;padding:13px 18px;border-radius:12px}.stat b{color:#87e9cf}#mobile{display:none}h2{letter-spacing:-.6px;font-size:23px}@media(max-width:850px){aside{display:none}#mobile{display:block;width:100%;margin-bottom:14px}.layout{display:block}}@media(max-width:560px){.pair{grid-template-columns:1fr}section{padding:12px}header{margin:14px 0}.stat{font-size:13px}nav small{font-size:10px}}
+</style>
+<main><nav><strong>BlindSpot</strong><small>KEYBOARD LAB &nbsp; / &nbsp; LOCAL REPLAY</small><button id=download>Export evidence ↓</button></nav>
+<header><div><h1>Where keyboard access breaks</h1><p>10 synthetic cases + 2 open-source component tests · Recorded in Chromium</p></div><div class=stat id=summary></div></header>
+<select id=mobile aria-label="Choose journey"></select><div class=layout><aside id=list><small>SYNTHETIC CASES</small></aside>
+<section><div class=row><h2 id=heading></h2><small id=scan></small></div>
+<p id=source></p><div class=pair><div class=panel><small>01 &nbsp; ORIGINAL</small><img id=a alt="Original browser capture"><div id=af></div></div><div class=panel><small>02 &nbsp; WITH DEFECT</small><img id=b alt="Mutated browser capture"><div id=bf></div></div></div>
+<div class=row><div id=steps></div><button id=play>▶ Replay</button></div>
+<div class=notes aria-live=polite><b id=outcome></b><p id=fix></p></div>
+<details open><summary>Verified regression test</summary><pre id=code></pre><div class=row><small>PASS ON ORIGINAL · FAIL ON MUTATION</small><button id=copy>Copy test</button></div></details>
+<details><summary>Inspect scan evidence and run history</summary><p id=memory></p><pre id=raw></pre></details></section></div>
+<section style="margin-top:16px"><details><summary>Try BlindSpot on your own HTML</summary><p>From the project folder, run these commands on a trusted, self-contained local page. The checker compares mouse, Enter and Space activation of enabled native buttons. It does not certify accessibility.</p><pre>npm ci
+npx playwright install chromium
+npm run check -- examples/broken.html
+npm run check -- examples/fixed.html</pre><p>Replace the example path with your HTML file. An exit code of 1 means a button needs review.</p></details></section><footer><b>Scope</b> · The GitHub examples inject faults into a local host page, not the original packages. These hand-picked examples emphasize keyboard behavior. Each scan runs before and after the key sequence. Targeted tests know the expected outcome. This comparison does not estimate general scanner accuracy or certify accessibility. The frames are recorded, not live browser sessions.</footer></main>
+<script>
+const {data,run}=/*RUN*/, $=id=>document.getElementById(id)
+const flagged=d=>d.results[1].before.length+d.results[1].after.length>0
+$('summary').innerHTML='Axe flagged <b>'+data.filter(flagged).length+'/'+data.length+'</b> &nbsp; · &nbsp; Targeted checks <b>'+data.length+'/'+data.length+'</b>'
+let current,timer
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Replay'}
+function frame(i){
+const d=data[current]
+for(let j=0;j<2;j++){const f=d.frames[j][i],id=j?'b':'a';$(id).src='data:image/png;base64,'+f.img;$(id+'f').textContent='Focus · '+f.focus;$(id).alt=d.title+' '+(j?'broken':'original')+' step '+i+' focus '+f.focus}
+Array.from($('steps').children).forEach((b,n)=>b.setAttribute('aria-pressed',i===n))
+$('outcome').textContent=i===d.keys.length?'Final '+d.metric+' · '+d.results.map(r=>d.metric==='open'?(r.actual===null?'closed':'open'):String(r.actual??'missing')).join(' → '):'Step '+i+' of '+d.keys.length+' · '+(d.keys[i-1]||'Initial state')
+$('fix').textContent=i===d.keys.length?d.fix:'Next key · '+d.keys[i]
+}
+function select(i){
+stop();current=i;const d=data[i];$('mobile').value=i
+document.querySelectorAll('aside button').forEach((b,n)=>b.setAttribute('aria-pressed',i===n))
+$('source').textContent=d.component+' · Injected fault';$('heading').textContent=d.title;$('scan').textContent=flagged(d)?'AXE · FLAGGED':'AXE · NO VIOLATIONS'
+$('code').textContent=d.code;$('copy').textContent='Copy test';$('raw').textContent=JSON.stringify({original:d.results[0],mutated:d.results[1]},null,2)
+$('memory').textContent='Irys Blackboard · Run '+run+' · '+d.history
+$('steps').replaceChildren();['Start',...d.keys].forEach((k,n)=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{stop();frame(n)};$('steps').append(b)});frame(d.keys.length)
+}
+data.forEach((d,i)=>{if(i===10){let h=document.createElement('small');h.textContent='GITHUB COMPONENTS';$('list').append(h)}let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>';b.append(d.title);b.onclick=()=>select(i);$('list').append(b);$('mobile').add(new Option(d.title,i))})
+$('mobile').onchange=e=>select(+e.target.value)
+$('play').onclick=()=>{if(timer)return stop();let n=0;frame(0);$('play').textContent='Pause';timer=setInterval(()=>{frame(++n);if(n===data[current].keys.length)stop()},950)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('code'));$('copy').textContent='Ctrl/Cmd + C'}}
+$('download').onclick=()=>{let a=document.createElement('a');a.download='blindspot-evidence.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data.map(({frames,...r})=>r),null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+select(3)
+</script></html>

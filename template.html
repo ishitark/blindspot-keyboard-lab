@@ -1,0 +1,32 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BlindSpot • Mutation report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#181b32;font:16px/1.5 system-ui}main{max-width:1060px;margin:auto;padding:26px}nav,header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #d7dae5;padding-bottom:20px}strong{letter-spacing:-1px;font-size:24px}strong:before{content:'◉';color:#5043df;margin-right:9px}small{font: bold 12px monospace;letter-spacing:1px}header{margin:30px 0;background:#191b39;color:white;border-radius:20px;padding:30px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px;margin:8px 0}p{margin:6px 0;color:#525870}header p{color:#c8cae3}header small{color:#b5b2ff}#score{display:grid;place-items:center;width:126px;height:126px;border-radius:50%}#score b{background:#191b39;border-radius:50%;width:104px;text-align:center;font-size:31px;line-height:104px}section{background:white;border:1px solid #dcdfeb;border-radius:17px;padding:22px;margin:16px 0;overflow:auto}table{border-spacing:6px;width:100%;min-width:620px}th{font-size:14px;text-align:left}thead th{text-align:center}button{cursor:pointer;border:0;border-radius:8px;font:bold 14px system-ui;padding:12px 16px;color:white;background:#5146d8}td button{width:100%;background:#d9f6ed;color:#125c4c}td button.miss{background:#ffe4da;color:#992f14}button[aria-pressed=true]{outline:3px solid #4338ca}h2{font-size:21px;margin:0 0 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#181b32;padding:18px;color:#e5e7ff;border-radius:10px;font:14px/1.7 monospace}footer{font-size:14px;color:#525870}#demo{background:#eceefa;padding:16px;border-radius:10px;margin:14px 0}#demo button{margin:5px}#demo output{font-weight:bold}button:focus-visible{outline:4px solid #df8200;outline-offset:2px}
+</style>
+<main><nav><strong>BlindSpot</strong><small>LOCAL AUDIT / PLAYWRIGHT + AXE</small></nav>
+<header><div><small id=suite></small><h1 id=head></h1><p>Detection rate for the selected suite</p></div><div id=score><b id=pct></b></div></header>
+<section><h2>Which defects slipped through?</h2><p>Select a cell to inspect the evidence and regression test. Each row runs five isolated changes.</p><table><thead><tr><th>Test suite</th><th>Enter</th><th>Space</th><th>Tab order</th><th>Name</th><th>Status</th></tr></thead><tbody id=matrix></tbody></table></section>
+<section><small id=label></small><h2 id=detail></h2><p id=explain></p><p id=evidence></p>
+<div id=demo><b>Try the keyboard failure</b><p>Focus either button with Tab. Press Enter or Space, then compare with a mouse click.</p><button id=good>Original</button><button id=bad>Broken</button> <output id=out>Waiting for input</output></div>
+<div class=line><h2>Generated Playwright check</h2><button id=copy>Copy code</button></div><pre id=code></pre><p>Verified on a clean page and against the isolated defect. Requires Playwright’s page and Node’s strict assert.</p></section>
+<footer>Controlled benchmark · A missed defect passes all checks in that row. Detection rate measures these mutations only. It does not certify accessibility or replace testing with people who use assistive technology.</footer></main>
+<script>
+const rows=/*DATA*/, $=id=>document.getElementById(id)
+const descriptions={Enter:'Enter no longer activates the focused button.',Space:'Space no longer activates the focused button.',Tab:'The button is skipped during sequential keyboard navigation.',Name:'The button has lost its accessible name.',Status:'The result has lost its live status semantics.'}
+for(let i=0;i<rows.length;i+=5){
+let group=rows.slice(i,i+5),tr=$('matrix').insertRow(),th=document.createElement('th');th.textContent=group[0].name;tr.append(th)
+for(let r of group){
+let btn=document.createElement('button');tr.insertCell().append(btn);btn.className=r.missed?'miss':'';btn.textContent=r.missed?'× Missed':'✓ Caught';btn.setAttribute('aria-label',r.name+' '+r.k+' '+btn.textContent)
+btn.onclick=()=>{
+document.querySelectorAll('td button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+let n=group.filter(t=>t.missed).length,p=100-20*n
+$('suite').textContent=r.name.toUpperCase();$('head').textContent=n+' of 5 defects missed';$('pct').textContent=p+'%';$('score').style.background='conic-gradient(#81e8ce '+p+'%,#424665 0)'
+$('label').textContent=r.name+' / '+r.k;$('detail').textContent=descriptions[r.k];$('explain').textContent=r.missed?'All existing checks passed despite this change.':'An existing check detected this change.'
+$('evidence').textContent='axe: '+(r.axe.join(', ')||'no violations')+' · Click: '+(r.click?'passed':'failed')+' · Suite callback: '+(r.existing?'passed':'failed')
+$('code').textContent=r.code;$('copy').textContent='Copy code';$('demo').hidden=!['Enter','Space'].includes(r.k);$('out').textContent='Waiting for input'
+$('bad').onkeydown=e=>{if(e.key===(r.k==='Space'?' ':r.k)){e.preventDefault();$('out').textContent='Blocked · no action'}}
+}
+}}
+for(let id of ['good','bad'])$(id).onclick=()=>$('out').textContent='Activated · '+$(id).textContent
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('code'));$('copy').textContent='Press Ctrl/Cmd + C'}}
+document.querySelector('td button').click()
+</script></html>

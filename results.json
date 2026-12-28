@@ -1,0 +1,262 @@
+[
+  {
+    "name": "Click + axe",
+    "k": "Enter",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Enter')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Click + axe",
+    "k": "Space",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Space')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Click + axe",
+    "k": "Tab",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')",
+    "caught": true
+  },
+  {
+    "name": "Click + axe",
+    "k": "Name",
+    "axe": [
+      "button-name"
+    ],
+    "click": true,
+    "existing": true,
+    "missed": false,
+    "code": "assert.equal(await page.getByRole('button',{name:\"Start application\",exact:true}).and(page.locator(\"#target\")).count(),1,'Button name changed')",
+    "caught": true
+  },
+  {
+    "name": "Click + axe",
+    "k": "Status",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "assert.equal(await page.locator(\"#result\").evaluate(el=>el.getAttribute('role')==='status'||['polite','assertive'].includes(el.getAttribute('aria-live'))),true,'Missing status semantics')",
+    "caught": true
+  },
+  {
+    "name": "Add tab order",
+    "k": "Enter",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Enter')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add tab order",
+    "k": "Space",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Space')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add tab order",
+    "k": "Tab",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')",
+    "caught": true
+  },
+  {
+    "name": "Add tab order",
+    "k": "Name",
+    "axe": [
+      "button-name"
+    ],
+    "click": true,
+    "existing": true,
+    "missed": false,
+    "code": "assert.equal(await page.getByRole('button',{name:\"Start application\",exact:true}).and(page.locator(\"#target\")).count(),1,'Button name changed')",
+    "caught": true
+  },
+  {
+    "name": "Add tab order",
+    "k": "Status",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "assert.equal(await page.locator(\"#result\").evaluate(el=>el.getAttribute('role')==='status'||['polite','assertive'].includes(el.getAttribute('aria-live'))),true,'Missing status semantics')",
+    "caught": true
+  },
+  {
+    "name": "Add Enter",
+    "k": "Enter",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Enter')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add Enter",
+    "k": "Space",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Space')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add Enter",
+    "k": "Tab",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')",
+    "caught": true
+  },
+  {
+    "name": "Add Enter",
+    "k": "Name",
+    "axe": [
+      "button-name"
+    ],
+    "click": true,
+    "existing": true,
+    "missed": false,
+    "code": "assert.equal(await page.getByRole('button',{name:\"Start application\",exact:true}).and(page.locator(\"#target\")).count(),1,'Button name changed')",
+    "caught": true
+  },
+  {
+    "name": "Add Enter",
+    "k": "Status",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "assert.equal(await page.locator(\"#result\").evaluate(el=>el.getAttribute('role')==='status'||['polite','assertive'].includes(el.getAttribute('aria-live'))),true,'Missing status semantics')",
+    "caught": true
+  },
+  {
+    "name": "Add Space",
+    "k": "Enter",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Enter')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add Space",
+    "k": "Space",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Space')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add Space",
+    "k": "Tab",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')",
+    "caught": true
+  },
+  {
+    "name": "Add Space",
+    "k": "Name",
+    "axe": [
+      "button-name"
+    ],
+    "click": true,
+    "existing": true,
+    "missed": false,
+    "code": "assert.equal(await page.getByRole('button',{name:\"Start application\",exact:true}).and(page.locator(\"#target\")).count(),1,'Button name changed')",
+    "caught": true
+  },
+  {
+    "name": "Add Space",
+    "k": "Status",
+    "axe": [],
+    "click": true,
+    "existing": true,
+    "missed": true,
+    "code": "assert.equal(await page.locator(\"#result\").evaluate(el=>el.getAttribute('role')==='status'||['polite','assertive'].includes(el.getAttribute('aria-live'))),true,'Missing status semantics')",
+    "caught": true
+  },
+  {
+    "name": "Add status semantics",
+    "k": "Enter",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Enter')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add status semantics",
+    "k": "Space",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')\nawait page.keyboard.press('Space')\nassert.equal(await page.locator(\"#result\").innerText(),\"Started\",'Keyboard action failed')",
+    "caught": true
+  },
+  {
+    "name": "Add status semantics",
+    "k": "Tab",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "await page.keyboard.press('Tab')\nassert.equal(await page.locator(\"#target\").evaluate(el=>el===document.activeElement),true,'Tab missed target')",
+    "caught": true
+  },
+  {
+    "name": "Add status semantics",
+    "k": "Name",
+    "axe": [
+      "button-name"
+    ],
+    "click": true,
+    "existing": true,
+    "missed": false,
+    "code": "assert.equal(await page.getByRole('button',{name:\"Start application\",exact:true}).and(page.locator(\"#target\")).count(),1,'Button name changed')",
+    "caught": true
+  },
+  {
+    "name": "Add status semantics",
+    "k": "Status",
+    "axe": [],
+    "click": true,
+    "existing": false,
+    "missed": false,
+    "code": "assert.equal(await page.locator(\"#result\").evaluate(el=>el.getAttribute('role')==='status'||['polite','assertive'].includes(el.getAttribute('aria-live'))),true,'Missing status semantics')",
+    "caught": true
+  }
+]

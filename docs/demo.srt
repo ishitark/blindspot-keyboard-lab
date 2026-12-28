@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:05,495
+BlindSpot tests whether your accessibility checks catch broken keyboard interactions.
+
+2
+00:00:05,595 --> 00:00:11,110
+The scan found no violations. Can a keyboard user close this dialog?
+
+3
+00:00:11,210 --> 00:00:14,665
+Replay the same keys in two browser sessions.
+
+4
+00:00:14,765 --> 00:00:17,080
+Tab focuses Edit address.
+
+5
+00:00:17,180 --> 00:00:19,725
+Enter opens both dialogs.
+
+6
+00:00:19,825 --> 00:00:24,800
+Escape closes only the original. The broken dialog stays open.
+
+7
+00:00:24,900 --> 00:00:27,320
+What happens after saving?
+
+8
+00:00:27,420 --> 00:00:29,725
+Tab reaches the edit button.
+
+9
+00:00:29,825 --> 00:00:32,105
+Enter opens the editor.
+
+10
+00:00:32,205 --> 00:00:36,360
+Both dialogs close, but only one restores keyboard focus.
+
+11
+00:00:36,460 --> 00:00:39,950
+Some defects are invisible in screenshots.
+
+12
+00:00:40,050 --> 00:00:42,860
+Tab focuses the disclosure button.
+
+13
+00:00:42,960 --> 00:00:47,135
+Both panels open. The broken one still reports aria-expanded=false.
+
+14
+00:00:47,235 --> 00:00:51,505
+We also tested an open source tab component from GitHub.
+
+15
+00:00:51,605 --> 00:00:55,380
+We deliberately blocked an arrow key in our test page.
+
+16
+00:00:55,480 --> 00:01:00,715
+The original switches tabs. The injected fault leaves the user on Profile.
+
+17
+00:01:00,815 --> 00:01:04,320
+A missing button name gives us a positive control.
+
+18
+00:01:04,420 --> 00:01:07,310
+Here axe catches the defect, too.
+
+19
+00:01:07,410 --> 00:01:12,600
+Each generated check passed on the original and failed on its paired mutation.
+
+20
+00:01:12,700 --> 00:01:17,620
+Irys Blackboard keeps the evidence locally and compares it across runs.
+
+21
+00:01:17,720 --> 00:01:23,420
+These twelve controlled examples show why interaction tests belong alongside scans.
+

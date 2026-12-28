@@ -1,0 +1,284 @@
+[
+  {
+    "component": "Synthetic fixture",
+    "title": "Apply for a grant",
+    "keys": [
+      "Tab",
+      "Enter"
+    ],
+    "metric": "text",
+    "fix": "Restore native button activation. Avoid cancelling Enter.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Enter\")\nassert.equal(await page.locator(\"#result\").innerText(), \"Started\")",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": "Started"
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": "Ready"
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Open fee details",
+    "keys": [
+      "Tab",
+      "Space"
+    ],
+    "metric": "visible",
+    "fix": "Let Space activate the disclosure button.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Space\")\nassert.equal(await page.locator(\"#info\").isVisible(), true)",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": true
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": false
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Announce expansion",
+    "keys": [
+      "Tab",
+      "Enter"
+    ],
+    "metric": "aria-expanded",
+    "fix": "Update aria-expanded when the panel becomes visible.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Enter\")\nassert.equal(await page.locator(\"button\").getAttribute(\"aria-expanded\"), \"true\")",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": "true"
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": "false"
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Dismiss a dialog",
+    "keys": [
+      "Tab",
+      "Enter",
+      "Escape"
+    ],
+    "metric": "visible",
+    "fix": "Let Escape close the dialog and restore focus.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Enter\")\nawait page.keyboard.press(\"Escape\")\nassert.equal(await page.locator(\"dialog\").isVisible(), false)",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": false
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": true
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Return from editing",
+    "keys": [
+      "Tab",
+      "Enter",
+      "Enter"
+    ],
+    "metric": "focus",
+    "fix": "Return focus to the control that opened the dialog.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Enter\")\nawait page.keyboard.press(\"Enter\")\nassert.equal(await page.evaluate(()=>document.activeElement===document.body?\"No control\":document.activeElement.textContent.trim()), \"Edit address\")",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": "Edit address"
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": "No control"
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Choose delivery",
+    "keys": [
+      "Tab",
+      "ArrowRight"
+    ],
+    "metric": "checked",
+    "fix": "Preserve arrow-key navigation within native radio groups.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"ArrowRight\")\nassert.equal(await page.locator(\"#ship\").isChecked(), true)",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": true
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": false
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Accept updates",
+    "keys": [
+      "Tab",
+      "Space"
+    ],
+    "metric": "checked",
+    "fix": "Keep the native checkbox keyboard handler.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Space\")\nassert.equal(await page.locator(\"input\").isChecked(), true)",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": true
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": false
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Find the apply button",
+    "keys": [
+      "Tab"
+    ],
+    "metric": "focus",
+    "fix": "Keep interactive controls in sequential focus order.",
+    "code": "await page.keyboard.press(\"Tab\")\nassert.equal(await page.evaluate(()=>document.activeElement===document.body?\"No control\":document.activeElement.textContent.trim()), \"Start application\")",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": "Start application"
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": "No control"
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Identify the action",
+    "keys": [
+      "Tab"
+    ],
+    "metric": "name",
+    "fix": "Give the button a descriptive accessible name.",
+    "code": "await page.keyboard.press(\"Tab\")\nassert.equal(await page.getByRole(\"button\",{name:\"Start application\",exact:true}).count(), 1)",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": 1
+      },
+      {
+        "before": [
+          "button-name"
+        ],
+        "after": [
+          "button-name"
+        ],
+        "actual": 0
+      }
+    ]
+  },
+  {
+    "component": "Synthetic fixture",
+    "title": "Read email errors",
+    "keys": [
+      "Tab",
+      "Tab",
+      "Enter"
+    ],
+    "metric": "aria-invalid",
+    "fix": "Mark the invalid field when showing the error.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Enter\")\nassert.equal(await page.locator(\"input\").getAttribute(\"aria-invalid\"), \"true\")",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": "true"
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": null
+      }
+    ]
+  },
+  {
+    "component": "@github/tab-container-element@4.9.0",
+    "title": "Switch account tabs",
+    "keys": [
+      "Tab",
+      "ArrowRight"
+    ],
+    "metric": "aria-selected",
+    "fix": "Remove the host page’s interception of ArrowRight. This is an injected integration fault, not an upstream bug.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"ArrowRight\")\nassert.equal(await page.locator(\"#two\").getAttribute(\"aria-selected\"), \"true\")",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": "true"
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": "false"
+      }
+    ]
+  },
+  {
+    "component": "@github/details-dialog-element@3.1.4",
+    "title": "Exit a review dialog",
+    "keys": [
+      "Tab",
+      "Enter",
+      "Escape"
+    ],
+    "metric": "open",
+    "fix": "Remove the host page’s interception of Escape. This is an injected integration fault, not an upstream bug.",
+    "code": "await page.keyboard.press(\"Tab\")\nawait page.keyboard.press(\"Enter\")\nawait page.waitForSelector('details[open] details-dialog:focus',{timeout:2000})\nawait page.keyboard.press(\"Escape\")\nassert.equal(await page.locator(\"details\").getAttribute(\"open\"), null)",
+    "results": [
+      {
+        "before": [],
+        "after": [],
+        "actual": null
+      },
+      {
+        "before": [],
+        "after": [],
+        "actual": ""
+      }
+    ]
+  }
+]
