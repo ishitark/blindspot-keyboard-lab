@@ -1,0 +1,32 @@
+{
+  "revision": "ff43b02e59dfa604386bb382034b2cd07c2bcd8a",
+  "model": "qwen2.5-coder:7b",
+  "entries": [
+    {
+      "id": "e1",
+      "label": "Observed failure",
+      "content": "Mouse deletion passed 6/6. Tab could not reach Delete in 6/6 trials.",
+      "section": "baseline",
+      "links": []
+    },
+    {
+      "id": "e2",
+      "label": "Model output",
+      "content": ".todo-list li:focus-within .destroy { display: block; }",
+      "section": "recommendation",
+      "links": [
+        "e1"
+      ]
+    },
+    {
+      "id": "e3",
+      "label": "Browser retest",
+      "content": "Keyboard deletion passed 6/6. Mouse deletion and keyboard completion both stayed at 6/6.",
+      "section": "validation",
+      "links": [
+        "e1",
+        "e2"
+      ]
+    }
+  ]
+}

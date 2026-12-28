@@ -1,0 +1,261 @@
+{
+  "suggestion": {
+    "model": "qwen2.5-coder:7b",
+    "prompt": "You are reviewing a keyboard accessibility failure. The relevant markup is a list item with a checkbox, a label and a Delete button with class destroy. A mouse user hovers the row and clicks Delete. A keyboard user starts at the new task input, presses Tab to navigate, and would press Enter if Delete received focus.\nActual source CSS:\n.todo-list li .destroy {\n\tdisplay: none;\n\tposition: absolute;\n\ttop: 0;\n\tright: 10px;\n\tbottom: 0;\n\twidth: 40px;\n\theight: 40px;\n\tmargin: auto 0;\n\tfont-size: 30px;\n\tcolor: #949494;\n\ttransition: color 0.2s ease-out;\n}\n.todo-list li:hover .destroy {\n\tdisplay: block;\n}\nObserved baseline results in Chromium:\n[{\"journey\":\"mouse\",\"successes\":3,\"focus\":[\"input.new-todo\"]},{\"journey\":\"complete\",\"successes\":3,\"focus\":[\"input.new-todo\",\"input.new-todo\",\"input.toggle-all\",\"input.toggle\"]},{\"journey\":\"delete\",\"successes\":0,\"focus\":[\"input.new-todo\",\"input.new-todo\",\"input.toggle-all\",\"input.toggle\",\"a.selected\",\"a\",\"a\",\"a\",\"a\",\"a\",\"body\",\"input.new-todo\",\"input.toggle-all\",\"input.toggle\",\"a.selected\",\"a\",\"a\",\"a\",\"a\",\"a\",\"body\",\"input.new-todo\"]}]\nPropose one additional CSS rule to reveal the button only while keyboard focus is in that row. Preserve the mouse rule. Return JSON with selector, display and a short reason. No Markdown.",
+    "result": {
+      "selector": ".todo-list li:focus-within .destroy",
+      "display": "block",
+      "reason": "Reveal the delete button only when keyboard focus is within the list item."
+    },
+    "css": ".todo-list li:focus-within .destroy { display: block; }"
+  },
+  "revision": "ff43b02e59dfa604386bb382034b2cd07c2bcd8a",
+  "patch": ".todo-list li:focus-within .destroy { display: block; }",
+  "repeats": 3,
+  "limit": 20,
+  "results": [
+    {
+      "framework": "javascript-es5",
+      "variant": "upstream",
+      "journey": "mouse",
+      "initialDisplay": "none",
+      "display": "block",
+      "reached": true,
+      "passed": true,
+      "remaining": 0,
+      "trail": [
+        "input.new-todo"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "javascript-es5",
+      "variant": "upstream",
+      "journey": "complete",
+      "initialDisplay": "none",
+      "display": "none",
+      "reached": true,
+      "passed": true,
+      "remaining": 1,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "javascript-es5",
+      "variant": "upstream",
+      "journey": "delete",
+      "initialDisplay": "none",
+      "display": "none",
+      "reached": false,
+      "passed": false,
+      "remaining": 1,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle",
+        "a.selected",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "body",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle",
+        "a.selected",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "body",
+        "input.new-todo"
+      ],
+      "passes": 0,
+      "consistent": true
+    },
+    {
+      "framework": "javascript-es5",
+      "variant": "focus-within",
+      "journey": "mouse",
+      "initialDisplay": "none",
+      "display": "block",
+      "reached": true,
+      "passed": true,
+      "remaining": 0,
+      "trail": [
+        "input.new-todo"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "javascript-es5",
+      "variant": "focus-within",
+      "journey": "complete",
+      "initialDisplay": "none",
+      "display": "none",
+      "reached": true,
+      "passed": true,
+      "remaining": 1,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "javascript-es5",
+      "variant": "focus-within",
+      "journey": "delete",
+      "initialDisplay": "none",
+      "display": "block",
+      "reached": true,
+      "passed": true,
+      "remaining": 0,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle",
+        "button.destroy"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "jquery",
+      "variant": "upstream",
+      "journey": "mouse",
+      "initialDisplay": "none",
+      "display": "block",
+      "reached": true,
+      "passed": true,
+      "remaining": 0,
+      "trail": [
+        "input.new-todo"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "jquery",
+      "variant": "upstream",
+      "journey": "complete",
+      "initialDisplay": "none",
+      "display": "none",
+      "reached": true,
+      "passed": true,
+      "remaining": 1,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "jquery",
+      "variant": "upstream",
+      "journey": "delete",
+      "initialDisplay": "none",
+      "display": "none",
+      "reached": false,
+      "passed": false,
+      "remaining": 1,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle",
+        "a.selected",
+        "a",
+        "a",
+        "a",
+        "a",
+        "body",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle",
+        "a.selected",
+        "a",
+        "a",
+        "a",
+        "a",
+        "body",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle"
+      ],
+      "passes": 0,
+      "consistent": true
+    },
+    {
+      "framework": "jquery",
+      "variant": "focus-within",
+      "journey": "mouse",
+      "initialDisplay": "none",
+      "display": "block",
+      "reached": true,
+      "passed": true,
+      "remaining": 0,
+      "trail": [
+        "input.new-todo"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "jquery",
+      "variant": "focus-within",
+      "journey": "complete",
+      "initialDisplay": "none",
+      "display": "none",
+      "reached": true,
+      "passed": true,
+      "remaining": 1,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle"
+      ],
+      "passes": 3,
+      "consistent": true
+    },
+    {
+      "framework": "jquery",
+      "variant": "focus-within",
+      "journey": "delete",
+      "initialDisplay": "none",
+      "display": "block",
+      "reached": true,
+      "passed": true,
+      "remaining": 0,
+      "trail": [
+        "input.new-todo",
+        "input.new-todo",
+        "input.toggle-all",
+        "input.toggle",
+        "button.destroy"
+      ],
+      "passes": 3,
+      "consistent": true
+    }
+  ],
+  "chromium": "159.0.8154.6"
+}

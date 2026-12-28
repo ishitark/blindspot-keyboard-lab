@@ -1,8 +1,18 @@
 # BlindSpot · Would your tests catch a broken keyboard interaction?
 
-[Try a live repair](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Inspect HTML](https://ishitark.github.io/blindspot-keyboard-lab/) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Watch the narrated demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
+[Field study](https://ishitark.github.io/blindspot-keyboard-lab/study.html) · [Try a live repair](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Inspect HTML](https://ishitark.github.io/blindspot-keyboard-lab/) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Watch the narrated demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
 
 A dialog opens. Escape does nothing. A scan still reports zero violations. BlindSpot lets you replay the failure and copy a Playwright assertion that distinguishes the working and broken versions.
+
+## One real failure, from reproduction to retest
+
+We ran unmodified TodoMVC builds for JavaScript ES5 and jQuery. Mouse deletion passed 6/6 trials. Keyboard deletion passed 0/6. Showing Delete when its row contains focus raised keyboard deletion to 6/6, while mouse deletion and checkbox completion stayed at 6/6. These two builds share CSS. This is one reproducible pattern, not an estimate of how often developers make this mistake.
+
+[Step through the focus captures](https://ishitark.github.io/blindspot-keyboard-lab/study.html) · [Try the hover example](https://ishitark.github.io/blindspot-keyboard-lab/index.html#hover) · [Reproduce the 36-trial experiment](research/README.md)
+
+### How Irys is used
+
+BlindSpot uses [Irys Stateful Swarms](https://github.com/dl1683/irys-stateful-swarms) through its local Blackboard package. The [study recorder](research/record.mjs) links source observations, a local Qwen recommendation and verified outcomes as three typed entries. Inspect the [Irys evidence links](docs/study-evidence.json) and [model prompt and Chromium results](docs/model-validation.json). The [history module](memory.mjs) compares repeated project audits, and the [lab recorder](publish-local.mjs) preserves each interaction experiment. The optional model runs separately in Ollama. No hosted account, paid API or inference server is required to reproduce the browser checks.
 
 ## Try it in 20 seconds
 
@@ -11,6 +21,8 @@ A dialog opens. Escape does nothing. A scan still reports zero violations. Blind
 3. Choose **Inspect my HTML** and load the example or your own file. Review each source change, rescan and export a copy.
 
 The browser inspector parses up to 500 KB of UTF-8 HTML with parse5. It does not render the file or execute its scripts. Static flags are heuristics, not a live test. Your downloaded HTML retains the source scripts, so open only trusted files. The JSON export omits source text. Run `npm run build` to rebuild the scanner and replay page, and `node workspace-test.cjs` to check the upload and demo flows.
+
+The workspace estimates native tab order, highlights source lines and offers undoable edits, including author-supplied alternative text. It can flag a narrow class of top-level inline CSS rules with display:none and a corresponding hover-only display change. It offers a focus-within edit only in supported patterns with a prior focusable control. The browser inspector cannot compute all CSS, radio groups, external scripts, hidden state or managed navigation. Always retest the result. The example has a Playwright test that runs before and after the edit.
 
 ## Check your own buttons
 
@@ -41,7 +53,7 @@ Use a fresh output folder under the repository each time. The runner probes up t
 
 **Optional local model.** With Ollama running locally and qwen2.5-coder:7b already installed, use `npm run repair -- examples/broken.html artifacts/model --ai`. Only action outcomes and eligible attribute names go to the loopback model. It may select a change or decline. No model-generated code is executed. [See the recorded local model result](docs/ai-evidence.json). No credentials or inference service are needed in default mode.
 
-**Irys repair history.** Set BLINDSPOT_PROJECT to a short project name before successive runs on the same fixture. Blackboard stores action outcomes by button index in .blackboard. Keep order stable. Resolved means the new input passed, not just that a candidate exists. [See the three-run example](docs/history.json). Keep generated reports private when working on nonpublic pages.
+**Irys repair history.** Set BLINDSPOT_PROJECT to a short project name before successive runs on the same fixture. Blackboard compares fingerprinted IDs or unique names across runs in .blackboard. Ambiguous matches are marked uncertain. Existing position-only history starts a new baseline. Resolved means the new input passed, not just that a candidate exists. [See the three-run example](docs/history.json). Keep generated reports private when working on nonpublic pages.
 
 Run `npm run test:repair` and `node studio-test.cjs` for regression coverage.
 
@@ -99,6 +111,6 @@ The runner first requires a passing clean baseline. Each mutation runs on a fres
 
 Copy cases.cjs to local.cjs and edit the exported array. Run node audit.cjs local.cjs from this folder. This replaces the report, raw results and generated checks. Back them up first. Give each case a suite label, inline html, exact button name, selector, status selector and expected result text. An optional async test(page) must return true on success or false on a detected failure. Use trusted code only. The module runs as local Node code. Browser network requests are blocked during fixture runs.
 
-This prototype expects a native text button as the first tab stop, synchronous action and a dedicated status element. It does not import arbitrary repositories, test screen readers, certify WCAG compliance or automatically fix a site. Generated checks use deterministic templates. No AI service or Irys integration is claimed. Review generated code before reuse.
+This prototype expects a native text button as the first tab stop, synchronous action and a dedicated status element. It does not import arbitrary repositories, test screen readers, certify WCAG compliance or automatically fix a site. Generated checks use deterministic templates. The original five-suite test is deterministic and separate from the Irys-backed studies. Review generated code before reuse.
 
 The report is self-contained. For private projects inspect all generated files before sharing because they can contain fixture source and test data.

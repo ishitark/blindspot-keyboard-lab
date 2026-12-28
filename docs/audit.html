@@ -2,7 +2,39 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#181b32;font:16px/1.5 system-ui}main{max-width:1060px;margin:auto;padding:26px}nav,header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #d7dae5;padding-bottom:20px}strong{letter-spacing:-1px;font-size:24px}strong:before{content:'◉';color:#5043df;margin-right:9px}small{font: bold 12px monospace;letter-spacing:1px}header{margin:30px 0;background:#191b39;color:white;border-radius:20px;padding:30px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px;margin:8px 0}p{margin:6px 0;color:#525870}header p{color:#c8cae3}header small{color:#b5b2ff}#score{display:grid;place-items:center;width:126px;height:126px;border-radius:50%}#score b{background:#191b39;border-radius:50%;width:104px;text-align:center;font-size:31px;line-height:104px}section{background:white;border:1px solid #dcdfeb;border-radius:17px;padding:22px;margin:16px 0;overflow:auto}table{border-spacing:6px;width:100%;min-width:620px}th{font-size:14px;text-align:left}thead th{text-align:center}button{cursor:pointer;border:0;border-radius:8px;font:bold 14px system-ui;padding:12px 16px;color:white;background:#5146d8}td button{width:100%;background:#d9f6ed;color:#125c4c}td button.miss{background:#ffe4da;color:#992f14}button[aria-pressed=true]{outline:3px solid #4338ca}h2{font-size:21px;margin:0 0 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#181b32;padding:18px;color:#e5e7ff;border-radius:10px;font:14px/1.7 monospace}footer{font-size:14px;color:#525870}#demo{background:#eceefa;padding:16px;border-radius:10px;margin:14px 0}#demo button{margin:5px}#demo output{font-weight:bold}button:focus-visible{outline:4px solid #df8200;outline-offset:2px}
 </style>
-<main><nav><strong>BlindSpot</strong><small>LOCAL AUDIT / PLAYWRIGHT + AXE</small></nav>
+<style>
+ @font-face{font-family:Manrope;src:url(assets/manrope.woff2)}
+ body{font-family:Manrope,system-ui;background:#f6f7fb;color:#171a2c}
+ .global{background:#fff;border-bottom:1px solid #e1e3ed}.global nav,.global .brand,.global .links{display:flex;align-items:center;gap:12px}.global nav{max-width:1232px;margin:auto;padding:0 36px;border:none;height:74px;justify-content:space-between}.global .brand{font-size:23px;font-weight:850;letter-spacing:-1px}.global a{text-decoration:none;color:inherit;font-weight:700}.global a:hover{text-decoration:underline;color:#4938ca}.global .links{gap:28px;font-size:14px;color:#585f77}.global .links a{line-height:72px}.global a.current{color:#4834ce;box-shadow:inset 0 -3px #5141df}.global .git{border:1px solid #d7dbe7;border-radius:9px;padding:10px 16px;font-size:14px}
+ @media(max-width:980px){.global nav{height:auto;padding:12px 14px 0;flex-wrap:wrap}.global .links{order:3;width:100%;overflow:auto;gap:15px}.global .links a{line-height:42px;white-space:nowrap}}
+ </style><div class="global"><nav>
+        <a href="./" class="brand"
+          ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#5043ed" />
+            <g fill="none" stroke="white" stroke-width="2.6">
+              <circle
+                cx="17"
+                cy="17"
+                r="10"
+                stroke-dasharray="47 16"
+                transform="rotate(35 17 17)"
+              />
+              <circle cx="17" cy="17" r="5" />
+            </g>
+            <circle cx="26" cy="10" r="3" fill="#c6ff8a" /></svg
+          >BlindSpot</a
+        >
+        <div class="links">
+          <a href="./">Workspace</a
+          ><a href="study.html">Field study</a
+          ><a href="replay.html">Replay lab</a
+          ><a class="current" aria-current="page" href="audit.html">Benchmarks</a
+          ><a href="studio.html">Repair studio</a>
+        </div>
+        <a class="git" href="https://github.com/ishitark/blindspot-keyboard-lab"
+          >GitHub ↗</a
+        >
+      </nav></div><main><div><small>BENCHMARKS · PLAYWRIGHT + AXE</small></div>
 <header><div><small id=suite></small><h1 id=head></h1><p>Detection rate for the selected suite</p></div><div id=score><b id=pct></b></div></header>
 <section><h2>Which defects slipped through?</h2><p>Select a cell to inspect the evidence and regression test. Each row runs five isolated changes.</p><table><thead><tr><th>Test suite</th><th>Enter</th><th>Space</th><th>Tab order</th><th>Name</th><th>Status</th></tr></thead><tbody id=matrix></tbody></table></section>
 <section><small id=label></small><h2 id=detail></h2><p id=explain></p><p id=evidence></p>

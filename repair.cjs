@@ -39,6 +39,7 @@ async function probe(page, html) {
     const el = buttons.nth(i);
     if (!(await el.isVisible()) || !(await el.isEnabled())) continue;
     const r = await el.evaluate((e) => ({
+      controlId: e.id || null,
       label: e.getAttribute("aria-label") || e.innerText || "(unnamed)",
       managed: Boolean(
         e.closest(
@@ -205,7 +206,10 @@ async function main() {
     const same =
       before.length === after.length &&
       before.every(
-        (r, i) => r.index === after[i].index && r.label === after[i].label,
+        (r, i) =>
+          r.index === after[i].index &&
+          r.label === after[i].label &&
+          r.controlId === after[i].controlId,
       );
     const verified = !!edits.length && same && after.every((r) => !bad(r));
     const outcome = verified
@@ -237,7 +241,7 @@ async function main() {
       JSON.stringify(report, null, 2),
     );
     if (verified) fs.writeFileSync(path.join(dir, "candidate.html"), candidate);
-    const tests = `const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");\n${probe.toString()}\n;(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||undefined});try{const p=await b.newPage({serviceWorkers:"block"});p.setDefaultTimeout(3000);await p.route("**/*",r=>r.abort());const rows=await probe(p,fs.readFileSync(process.argv[2],"utf8"));assert.deepEqual(rows.map(r=>[r.index,r.label]),${JSON.stringify(before.map((r) => [r.index, r.label]))});for(const row of rows)assert.deepEqual(row.actions,{click:"pass",Enter:"pass",Space:"pass"},row.label);console.log("Activation checks passed")}finally{await b.close()}})()`;
+    const tests = `const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");\n${probe.toString()}\n;(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||undefined});try{const p=await b.newPage({serviceWorkers:"block"});p.setDefaultTimeout(3000);await p.route("**/*",r=>r.abort());const rows=await probe(p,fs.readFileSync(process.argv[2],"utf8"));assert.deepEqual(rows.map(r=>[r.index,r.label,r.controlId]),${JSON.stringify(before.map((r) => [r.index, r.label, r.controlId]))});for(const row of rows)assert.deepEqual(row.actions,{click:"pass",Enter:"pass",Space:"pass"},row.label);console.log("Activation checks passed")}finally{await b.close()}})()`;
     fs.writeFileSync(path.join(dir, "regression.cjs"), tests);
     console.log(JSON.stringify(report));
     if (outcome === "review") process.exitCode = 1;

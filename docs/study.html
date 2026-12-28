@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The missing Delete button · BlindSpot field study</title>
+    <meta
+      name="description"
+      content="Follow the third Tab press in two TodoMVC implementations. Compare the unmodified build with a one-line CSS experiment."
+    />
+    <link rel="stylesheet" href="assets/app.css" />
+    <script src="assets/study.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./" class="brand"
+          ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#5043ed" />
+            <g fill="none" stroke="white" stroke-width="2.6">
+              <circle
+                cx="17"
+                cy="17"
+                r="10"
+                stroke-dasharray="47 16"
+                transform="rotate(35 17 17)"
+              />
+              <circle cx="17" cy="17" r="5" />
+            </g>
+            <circle cx="26" cy="10" r="3" fill="#c6ff8a" /></svg
+          >BlindSpot</a
+        >
+        <div class="links">
+          <a href="./">Workspace</a
+          ><a class="current" aria-current="page" href="study.html"
+            >Field study</a
+          ><a href="replay.html">Replay lab</a
+          ><a href="audit.html">Benchmarks</a
+          ><a href="studio.html">Repair studio</a>
+        </div>
+        <a class="git" href="https://github.com/ishitark/blindspot-keyboard-lab"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main class="study">
+      <div class="lead">
+        <div class="eyebrow">
+          <i></i> FIELD STUDY 01 &nbsp; / &nbsp; TODOMVC
+        </div>
+        <h1>The third Tab press skipped Delete.</h1>
+        <p>
+          The automated mouse test deleted a task in all six trials. The
+          keyboard test couldn’t reach Delete in any of them. One CSS rule
+          changed the result.
+        </p>
+      </div>
+      <div class="row studybar">
+        <div class="tabs" aria-label="Implementation">
+          <button id="es" aria-pressed="true">JavaScript ES5</button
+          ><button id="jq" aria-pressed="false">jQuery</button>
+        </div>
+        <span class="meta">RECORDED CHROMIUM RUN</span>
+      </div>
+      <div class="compare">
+        <section>
+          <div class="row sectionbar">
+            <b>Original build</b><span class="pill">0/3 deleted</span>
+          </div>
+          <img
+            id="original"
+            width="582"
+            height="206"
+            alt="Original TodoMVC after three Tab presses. Focus is on the All filter."
+          />
+          <div class="focusLabel" id="focusOld"></div>
+        </section>
+        <section>
+          <div class="row sectionbar">
+            <b>With :focus-within</b><span class="pill pass">3/3 deleted</span>
+          </div>
+          <img
+            id="patched"
+            width="582"
+            height="206"
+            alt="With the local CSS rule the Delete button is focused."
+          />
+          <div class="focusLabel" id="focusNew"></div>
+        </section>
+      </div>
+      <section class="scrub">
+        <div class="row">
+          <div class="tabs" id="ticks">
+            <button>Start</button><button>Tab 1</button><button>Tab 2</button
+            ><button>Tab 3</button>
+          </div>
+          <button class="primary" id="play">▶ Replay focus</button>
+        </div>
+        <p id="narration" role="status"></p>
+      </section>
+      <div class="compare more">
+        <section class="body">
+          <small class="meta">THE CHANGE</small>
+          <h2>Show the action on focus, too.</h2>
+          <p>
+            The original rule shows the button when the pointer hovers over the
+            row. Tabbing into the checkbox never triggers hover. We added one
+            rule to a separate local copy.
+          </p>
+          <pre class="csspatch">
+.todo-list li:focus-within .destroy {
+  display: block;
+}</pre>
+          <p>
+            When the checkbox receives focus, Delete becomes visible. The next
+            Tab reaches it, and Enter removes the task.
+          </p>
+          <a class="studyTry" href="./index.html#hover"
+            >Try this pattern in the inspector →</a
+          >
+        </section>
+        <section class="body">
+          <small class="meta">BOTH IMPLEMENTATIONS · 36 TRIALS</small>
+          <h2>Did the task actually finish?</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Interaction</th>
+                <th>Original</th>
+                <th>With CSS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Mouse delete</th>
+                <td>6 / 6</td>
+                <td>6 / 6</td>
+              </tr>
+              <tr>
+                <th>Space to complete</th>
+                <td>6 / 6</td>
+                <td>6 / 6</td>
+              </tr>
+              <tr>
+                <th>Tab + Enter to delete</th>
+                <td class="fail">0 / 6</td>
+                <td class="pass">6 / 6</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Each result counts the expected task state, not just a key event.
+            Every trial started in a new browser context.
+          </p>
+        </section>
+      </div>
+      <section class="body scope">
+        <small class="meta">IRYS BLACKBOARD · RECORDED EVIDENCE</small>
+        <h2>Could a local model find the same fix?</h2>
+        <p>
+          We gave Qwen 2.5 Coder 7B the original CSS, a description of the task
+          and the failing JavaScript ES5 focus trace. We asked for a rule that
+          reveals the button while focus is in the row. The prompt contained no
+          patched CSS or retest results.
+        </p>
+        <div class="chain">
+          <div>
+            <small>01 · Observe</small><b>Delete never gets focus</b>
+            <p>
+              Tab moves from the checkbox to All. The row has a hover rule only.
+            </p>
+          </div>
+          <div>
+            <small>02 · Propose</small><b>Match focus inside the row</b>
+            <p>
+              The model returned the same selector and display value as the
+              manual experiment.
+            </p>
+          </div>
+          <div>
+            <small>03 · Verify</small><b>36 trial outcomes matched</b>
+            <p>
+              We reran the experiment with the model’s CSS on both builds,
+              including jQuery.
+            </p>
+          </div>
+        </div>
+        <p>
+          Irys Blackboard links the observation, proposal and retest. The model
+          suggested a rule. Chromium measured the result. This is a single
+          guided experiment, not a general measure of model accuracy.
+        </p>
+        <div class="studyLinks">
+          <a href="model-validation.json">Prompt, output and results ↗</a
+          ><a href="study-evidence.json">Irys evidence links ↗</a>
+        </div>
+      </section>
+      <section class="body scope">
+        <h2>How to reproduce it</h2>
+        <p>
+          We used unmodified distribution files from
+          <a
+            href="https://github.com/tastejs/todomvc/tree/ff43b02e59dfa604386bb382034b2cd07c2bcd8a/examples"
+            >TodoMVC commit ff43b02</a
+          >. We added one task, kept the pointer off its row during keyboard
+          trials and allowed up to 20 Tab presses to reach Delete. Each
+          combination ran three times in Chromium 159. A second run reproduced
+          the same focus traces.
+        </p>
+        <p>
+          The two implementations share their stylesheet. These trials
+          demonstrate one reproducible interaction problem, not its prevalence.
+          The CSS change is a local experiment. It does not establish screen
+          reader support or solve every way of navigating backward through the
+          list.
+        </p>
+        <div class="studyLinks">
+          <a href="todomvc-results.json">Raw focus traces ↗</a
+          ><a
+            href="https://github.com/ishitark/blindspot-keyboard-lab/blob/main/research/todomvc.cjs"
+            >Reproduction script ↗</a
+          ><a href="assets/todomvc-license.md">TodoMVC licence ↗</a>
+        </div>
+      </section>
+      <div class="row foot">
+        <a href="./">← Inspect your HTML</a
+        ><a href="replay.html">12 controlled experiments →</a>
+      </div>
+    </main>
+  </body>
+</html>

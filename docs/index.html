@@ -33,6 +33,7 @@
         >
         <div class="links">
           <a class="current" href="./" aria-current="page">Workspace</a
+          ><a href="study.html">Field study</a
           ><a href="replay.html">Replay lab</a
           ><a href="audit.html">Benchmarks</a
           ><a href="studio.html">Repair studio</a>
@@ -62,8 +63,11 @@
           ><button id="mine" aria-pressed="false">My HTML</button>
         </div>
         <div class="tools">
-          <button id="restart">↻ Reset</button
-          ><button id="export">↓ Report</button>
+          <button id="print">Print report</button
+          ><button id="restart">↻ Reset</button
+          ><button id="export" aria-label="Download JSON report">
+            ↓ Report
+          </button>
         </div>
       </div>
       <div class="grid">
@@ -142,19 +146,51 @@
                   <div>SEAT<b>08F</b></div>
                   <div>BOARDING<b>18:35</b></div>
                 </div>
-                <button id="check">Check in <span>→</span></button>
+                <div id="receipt" hidden>
+                  <div class="successIcon" aria-hidden="true">✓</div>
+                  <div>
+                    <strong>Boarding pass ready</strong>
+                    <div>Demo flight · Seat 08F</div>
+                  </div>
+                  <div class="barcode" aria-hidden="true"></div>
+                </div>
+                <button id="check">
+                  Check in <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
-            <div id="live" role="status">
+            <div id="live" role="status" aria-atomic="true">
               Click <b>Check in</b>, then press <kbd>Enter</kbd> on the same
               button.
             </div>
+            <a class="noKeyboard" href="study.html"
+              >No keyboard? Step through a recorded test →</a
+            >
           </div>
           <div id="source" hidden>
             <div class="row filebar">
               <b id="filename"></b><button id="replace">Replace file</button>
             </div>
-            <pre id="lines" tabindex="0"></pre>
+            <div class="miniTabs">
+              <button id="showCode" aria-pressed="true">Source</button
+              ><button id="showRoute" aria-pressed="false">Tab order</button
+              ><button id="showChanges" aria-pressed="false">Edits</button>
+            </div>
+            <pre id="lines" tabindex="0" aria-label="Source extract"></pre>
+            <div id="route" hidden>
+              <p>
+                Estimated order from HTML. CSS, dynamic behavior and managed
+                widgets can change the actual path.
+              </p>
+              <div class="row jump">
+                <button id="prevStep" aria-label="Previous control">←</button
+                ><span class="meta" id="position"></span
+                ><button id="nextStep" aria-label="Next control">→</button>
+              </div>
+              <div id="map" role="list" aria-label="Focus order"></div>
+              <p id="stepDesc" role="status"></p>
+            </div>
+            <div id="changes" hidden></div>
             <p>
               Source only. Styles, scripts and network requests are never run.
             </p>
@@ -177,6 +213,23 @@
               <div>Space<b id="spaceState">Try Space</b></div>
             </div>
             <div id="choices" hidden></div>
+            <div class="row jump" id="pages" hidden>
+              <button id="prev" aria-label="Previous findings">←</button
+              ><span id="pageTitle" class="meta"></span
+              ><button id="next" aria-label="Next findings">→</button>
+            </div>
+            <div id="fill" hidden>
+              <label id="fieldTitle" for="replacement"></label
+              ><input
+                type="text"
+                maxlength="180"
+                id="replacement"
+                autocomplete="off"
+              /><label id="decorativeField"
+                ><input type="checkbox" id="decorative" /> This image is
+                decorative</label
+              >
+            </div>
             <div id="diffbox">
               <div class="row codebar">
                 <span id="diffTitle">Proposed change</span><span>HTML</span>
@@ -188,10 +241,23 @@
               ><button id="undo" hidden>Undo</button
               ><button id="save" hidden>↓ HTML</button>
             </div>
-            <div id="message" role="status"></div>
+            <div id="message" role="status" aria-atomic="true"></div>
+            <div id="historyRow" class="historyRow" hidden>
+              <div class="row">
+                <b>Session evidence</b><button id="share">Copy summary</button>
+              </div>
+              <div id="events"></div>
+            </div>
           </div>
         </section>
       </div>
+      <a class="feature" href="study.html">
+        <span class="meta">FIELD STUDY · TODOMVC</span>
+        <b>Why did the mouse pass but the keyboard miss Delete?</b>
+        <span class="featureResult"
+          >0/6 → 6/6 <span aria-hidden="true">↗</span></span
+        >
+      </a>
       <div class="row foot">
         <div>
           <b>Go deeper</b> <a href="replay.html">12 recorded experiments ↗</a>
@@ -203,6 +269,7 @@
         >
       </div>
     </main>
+    <div id="paper" hidden></div>
     <dialog id="modal" aria-labelledby="dialogtitle">
       <form id="loader">
         <div class="row">
@@ -210,8 +277,8 @@
           <button type="button" id="close" aria-label="Close">×</button>
         </div>
         <p>
-          Drop in a UTF-8 file or paste HTML. We check markup locally, without
-          rendering it. Up to 500 KB.
+          Drop in a UTF-8 file or paste HTML with embedded CSS. We check the
+          source locally without rendering it. Up to 500 KB.
         </p>
         <label class="drop"
           >Choose an HTML file<input
@@ -226,8 +293,11 @@
         ></textarea>
         <div id="error" role="alert"></div>
         <div class="row">
-          <button type="button" id="example">Load example</button
-          ><button class="primary">Inspect markup →</button>
+          <div class="examples">
+            <button type="button" id="example">Form example</button
+            ><button type="button" id="hoverExample">Hover example</button>
+          </div>
+          <button class="primary">Inspect markup →</button>
         </div>
       </form>
     </dialog>

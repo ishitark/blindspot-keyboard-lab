@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { loadState, saveState } from "@iqidis/blackboard-mcp/dist/store.js";
 import { addEntriesToBb } from "@iqidis/blackboard-mcp/dist/logic.js";
 export function remember(project, report) {
@@ -19,28 +20,51 @@ export function remember(project, report) {
   const previous = bb.iteration++,
     document = "run-" + bb.iteration;
   const history = [];
+  // Never persist control text or markup. Duplicate names cannot establish identity.
+  const identity = (r) =>
+    r.controlId
+      ? "id:" + r.controlId
+      : r.label && r.label !== "(unnamed)"
+        ? "name:" + r.label.trim()
+        : null;
+  const token = (r) =>
+    identity(r)
+      ? createHash("sha256").update(identity(r)).digest("hex").slice(0, 24)
+      : null;
+  const matches = (rows, key) => rows.filter((r) => token(r) === key);
   const entries = report.before.map((row, i) => {
-    const key = "button-" + row.index;
+    const fingerprint = token(row);
+    const ambiguous =
+      !fingerprint || matches(report.before, fingerprint).length !== 1;
+    const key = ambiguous
+      ? "ambiguous-" + bb.iteration + "-" + i
+      : "control-" + fingerprint;
+    const candidate = ambiguous
+      ? undefined
+      : matches(report.after, fingerprint);
+    const paired = candidate?.length === 1 ? candidate[0] : undefined;
     const last = bb.entries.find(
       (e) => e.iteration === previous && e.label === key,
     );
     const fail = (actions) => Object.values(actions).some((v) => v !== "pass");
     const past = last && JSON.parse(last.source.evidence);
-    const state = !last
-      ? "first seen"
-      : fail(past.before) && !fail(row.actions)
-        ? "resolved in input"
-        : !fail(past.before) && fail(row.actions)
-          ? "regressed"
-          : JSON.stringify(past.before) === JSON.stringify(row.actions)
-            ? "unchanged"
-            : "changed";
+    const state = ambiguous
+      ? "identity uncertain"
+      : !last
+        ? "first seen"
+        : fail(past.before) && !fail(row.actions)
+          ? "resolved in input"
+          : !fail(past.before) && fail(row.actions)
+            ? "regressed"
+            : JSON.stringify(past.before) === JSON.stringify(row.actions)
+              ? "unchanged"
+              : "changed";
     const evidence = JSON.stringify({
       before: row.actions,
-      after: report.after[i]?.actions,
+      after: paired?.actions,
       outcome: report.outcome,
     });
-    history.push({ key, state });
+    history.push({ key, index: row.index, state });
     return {
       type: "observation",
       label: key,

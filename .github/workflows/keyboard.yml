@@ -27,3 +27,5 @@ jobs:
       - run: npm run test:repair && node studio-test.cjs
       - run: node widths.cjs
       - run: npm run build && node workspace-test.cjs
+      - run: npm run test:extended
+      - run: node research/record.mjs

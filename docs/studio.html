@@ -251,12 +251,101 @@
       }
     }
   </style>
-  <main>
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>
+    main {
+      padding-bottom: 28px;
+    }
+    main > p {
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin-top: 36px;
+    }
+    nav a {
+      text-decoration: none;
+      color: inherit;
+    }
+    nav {
+      padding-bottom: 0;
+    }
+    nav a.brand {
+      color: #171a2c;
+    }
+    main select {
+      max-width: 100%;
+    }
+    #surface {
+      background: #1b2040;
+    }
+    #surface p {
+      color: #e1e4f9;
+    }
+    #target {
+      color: #152134;
+      background: #bcf399;
+    }
+    section a {
+      color: #4838c7;
+    }
+    section details {
+      margin: 15px 0;
+    }
+    section p {
+      margin-bottom: 14px;
+    }
+    section textarea {
+      min-height: 96px;
+    }
+    section pre {
+      padding: 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      background: #f2f3ff;
+    }
+    #diff {
+      word-break: normal;
+    }
+    #runs {
+      margin: 16px 0;
+    }
+    @media (max-width: 920px) {
+      nav {
+        padding-bottom: 0;
+      }
+    }
+  </style>
+  <header>
     <nav>
-      <b>BlindSpot</b><a href="./">Workspace</a
-      ><a href="audit.html">Benchmark</a
-      ><a href="https://github.com/ishitark/blindspot-keyboard-lab">Source ↗</a>
+      <a href="./" class="brand"
+        ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#5043ed" />
+          <g fill="none" stroke="white" stroke-width="2.6">
+            <circle
+              cx="17"
+              cy="17"
+              r="10"
+              stroke-dasharray="47 16"
+              transform="rotate(35 17 17)"
+            />
+            <circle cx="17" cy="17" r="5" />
+          </g>
+          <circle cx="26" cy="10" r="3" fill="#c6ff8a" /></svg
+        >BlindSpot</a
+      >
+      <div class="links">
+        <a href="./">Workspace</a><a href="study.html">Field study</a
+        ><a href="replay.html">Replay lab</a><a href="audit.html">Benchmarks</a
+        ><a href="studio.html" class="current" aria-current="page"
+          >Repair studio</a
+        >
+      </div>
+      <a class="git" href="https://github.com/ishitark/blindspot-keyboard-lab"
+        >GitHub ↗</a
+      >
     </nav>
+  </header>
+  <main>
     <h1>Click works. Does Enter?</h1>
     <p>
       Try a real keyboard interaction, change one attribute, then repeat the

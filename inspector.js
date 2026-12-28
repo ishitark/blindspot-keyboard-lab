@@ -1,71 +1,133 @@
+import { hoverChecks } from "./hover.js";
 import { parse } from "parse5";
-const interactive = ["button", "input", "select", "textarea", "a", "summary"];
-const managed = new Set([
-  "tab",
-  "tablist",
-  "menu",
-  "menubar",
-  "toolbar",
-  "grid",
-  "tree",
-  "listbox",
-  "radiogroup",
-  "menuitem",
-  "option",
-  "radio",
+// No DOM is built from user input. We use parse5 offsets to edit only reviewed attributes.
+const native = new Set([
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "a",
+  "summary",
 ]);
+const managed = new Set(
+  "tab tablist menu menubar toolbar grid tree listbox radiogroup menuitem option radio".split(
+    " ",
+  ),
+);
 function inspect(src) {
   const tree = parse(src, { sourceCodeLocationInfo: true }),
     els = [],
     ids = new Map(),
     labels = new Map(),
-    issues = [];
-  function walk(n, group = false, hidden = false) {
-    const a = Object.fromEntries((n.attrs || []).map((o) => [o.name, o.value]));
+    issues = [],
+    route = [];
+  const attrs = (n) =>
+    Object.fromEntries((n.attrs || []).map((o) => [o.name, o.value]));
+  const todo = [{ n: tree, group: false, hidden: false }];
+  while (todo.length) {
+    let { n, group, hidden } = todo.pop();
+    const a = attrs(n);
     if (n.tagName) {
-      group = group || managed.has(a.role);
-      hidden = hidden || "hidden" in a || a.type === "hidden";
-      if (a.id) ids.set(a.id, n);
-      if (n.tagName === "label" && a.for) labels.set(a.for, n);
+      group = group || managed.has((a.role || "").trim().toLowerCase());
+      hidden =
+        hidden ||
+        "hidden" in a ||
+        "inert" in a ||
+        (n.tagName === "input" && a.type?.toLowerCase() === "hidden");
+      if (a.id) {
+        const matches = ids.get(a.id) || [];
+        matches.push(n);
+        ids.set(a.id, matches);
+      }
+      if (n.tagName === "label" && a.for) {
+        const all = labels.get(a.for) || [];
+        all.push(n);
+        labels.set(a.for, all);
+      }
       if (n.sourceCodeLocation?.startTag) els.push({ n, a, group, hidden });
     }
-    for (const child of n.childNodes || []) walk(child, group, hidden);
+    for (let j = (n.childNodes?.length || 0) - 1; j >= 0; j--)
+      todo.push({ n: n.childNodes[j], group, hidden });
   }
-  walk(tree);
-  function content(n) {
-    return (
-      n?.value ||
-      n?.attrs?.find((x) => x.name === "alt")?.value ||
-      (n?.childNodes || []).map(content).join(" ")
-    );
+  const cache = new Map();
+  function text(n) {
+    if (!n) return "";
+    if (cache.has(n)) return cache.get(n);
+    let words = [],
+      queue = [n],
+      len = 0;
+    while (queue.length && len < 160) {
+      let node = queue.pop();
+      if (["script", "style", "template"].includes(node.tagName)) continue;
+      const attr = attrs(node);
+      if (node !== n && (attr["aria-hidden"] === "true" || "hidden" in attr))
+        continue;
+      const s = node.value?.trim() || attr.alt?.trim() || "";
+      if (s) {
+        words.push(s);
+        len += s.length;
+      }
+      for (let i = (node.childNodes?.length || 0) - 1; i >= 0; i--)
+        queue.push(node.childNodes[i]);
+    }
+    const result = words.join(" ").slice(0, 160);
+    cache.set(n, result);
+    return result;
   }
-  let controls = 0;
   for (const { n, a, group, hidden } of els) {
     if (hidden) continue;
     const t = n.tagName,
-      l = n.sourceCodeLocation;
-    const control =
-      interactive.includes(t) &&
+      l = n.sourceCodeLocation,
+      typ = a.type?.toLowerCase();
+    let control =
+      native.has(t) &&
       (t !== "a" || "href" in a) &&
-      !("disabled" in a);
-    if (control) controls++;
-    function add(title, detail, attr = null, action = "") {
-      const loc = l.attrs?.[attr];
+      !(
+        ["input", "button", "select", "textarea"].includes(t) && "disabled" in a
+      );
+    let wrapper = null;
+    for (let p = n.parentNode; p && control; p = p.parentNode) {
+      if (p.tagName === "label") wrapper = p;
+      if (
+        p.tagName === "fieldset" &&
+        p.attrs.some((x) => x.name === "disabled") &&
+        ["button", "select", "textarea", "input"].includes(t)
+      ) {
+        let legend = p.childNodes.find((x) => x.tagName === "legend"),
+          child = n;
+        while (child.parentNode !== p) child = child.parentNode;
+        if (child !== legend) control = false;
+      }
+    }
+    function add(title, detail, attr, action, fill = null) {
+      const loc = attr ? l.attrs?.[attr] : null;
+      const edit =
+        loc && action
+          ? { start: loc.startOffset, end: loc.endOffset, action }
+          : null;
       issues.push({
         title,
         detail,
-        line: l.startLine,
+        line: loc?.startLine || l.startLine,
         tag: t,
-        source: src.slice(l.startOffset, l.startTag.endOffset),
-        edit: loc
-          ? { start: loc.startOffset, end: loc.endOffset, action }
-          : null,
+        edit,
+        fill,
       });
     }
-    if (t === "img" && !("alt" in a))
+    if (
+      t === "img" &&
+      !("alt" in a) &&
+      !["none", "presentation"].includes(a.role) &&
+      a["aria-hidden"] !== "true" &&
+      !a["aria-label"] &&
+      !a["aria-labelledby"]
+    )
       add(
         "Image needs a text alternative",
-        'Describe meaningful images. Use alt="" only if decorative.',
+        "Describe the image’s purpose, or mark it decorative if it adds no information.",
+        null,
+        null,
+        { attribute: "alt", offset: l.startOffset + 1 + t.length },
       );
     if (!control) {
       if (
@@ -76,22 +138,73 @@ function inspect(src) {
       )
         add(
           "Click-only control",
-          "Use a native button, or supply keyboard behavior and an accessible name.",
+          "Consider a native button so keyboard users can activate this control.",
+          "onclick",
         );
       continue;
     }
-    if (group) continue;
-    if (a.tabindex === "-1")
+    const ref = (a["aria-labelledby"] || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    const fromRefs = ref
+      .map((id) => text(ids.get(id)?.[0]))
+      .filter(Boolean)
+      .join(" ");
+    const name =
+      fromRefs ||
+      a["aria-label"]?.trim() ||
+      (labels.get(a.id) || []).map(text).filter(Boolean).join(" ") ||
+      text(wrapper) ||
+      (["a", "button", "summary"].includes(t) && text(n)) ||
+      (t === "input" &&
+        ["submit", "reset", "button", "image"].includes(typ) &&
+        (a.value || a.alt || (["submit", "reset"].includes(typ) && typ))) ||
+      a.title?.trim() ||
+      "";
+    const tabindex = /^[+-]?\d+$/.test(a.tabindex?.trim())
+      ? Number(a.tabindex)
+      : 0;
+    const step = {
+      index: route.length,
+      line: l.startLine,
+      tag: t,
+      label: name.slice(0, 72) || "Unnamed " + t,
+      group,
+      tabindex,
+      blocked: [],
+    };
+    route.push(step);
+    if (a.id && ids.get(a.id).length > 1)
+      add(
+        "Duplicate control ID",
+        "Give each element a unique ID and update references to it.",
+        "id",
+      );
+    if (ref.some((id) => !ids.has(id)))
+      add(
+        "Broken label reference",
+        "An aria-labelledby value points to an ID missing from this document.",
+        "aria-labelledby",
+      );
+    if (a["aria-hidden"] === "true")
+      add(
+        "Hidden from assistive technology",
+        "Review aria-hidden on this interactive element.",
+        "aria-hidden",
+      );
+    if (!group && tabindex < 0)
       add(
         "Skipped by Tab",
-        "Check whether this control is intentionally managed. Removing the attribute restores the default tab order.",
+        "Confirm this control belongs in sequential navigation before removing the attribute.",
         "tabindex",
         "Remove tabindex",
       );
-    if (Number(a.tabindex) > 0)
+    if (tabindex > 0)
       add(
         "Custom focus order",
-        "A positive tabindex can move focus away from reading order. Review the page sequence.",
+        "Positive tabindex moves this control ahead of the normal reading order.",
+        "tabindex",
       );
     for (const attr of ["onkeydown", "onkeypress", "onkeyup"]) {
       const v = a[attr] || "";
@@ -100,42 +213,33 @@ function inspect(src) {
         /^\s*if\s*\(\s*event\.key\s*===?\s*(['"])(Enter| )\1\s*\)\s*event\.preventDefault\(\)\s*;?\s*$/,
       );
       const key = simple?.[2] === " " ? "Space" : simple?.[2];
-      const safe = t === "button" && simple && attr === "onkeydown";
+      const eligible =
+        !group && t === "button" && simple && attr === "onkeydown";
+      if (eligible) step.blocked.push(key);
       add(
-        safe ? key + " activation blocked" : "Review key cancellation",
-        safe
-          ? "This inline handler cancels the browser’s default action. Remove it and try " +
+        eligible ? key + " activation blocked" : "Review key cancellation",
+        eligible
+          ? "This handler cancels native activation. Remove it and retest " +
               key +
-              " again."
-          : "This handler may suppress keyboard input. Inspect its other behavior before editing.",
-        safe ? attr : null,
-        "Remove " + attr,
+              " on the original page."
+          : "Inspect the handler before editing. A managed widget may have its own keyboard behavior.",
+        attr,
+        eligible ? "Remove " + attr : null,
       );
     }
-    const labelled = (a["aria-labelledby"] || "")
-      .split(/\s+/)
-      .some((id) => content(ids.get(id)).trim());
-    const name =
-      a["aria-label"]?.trim() ||
-      a.title?.trim() ||
-      labelled ||
-      content(labels.get(a.id)).trim() ||
-      ((t === "button" || t === "a" || t === "summary") && content(n).trim()) ||
-      (t === "input" &&
-        ["submit", "reset", "button", "image"].includes(a.type) &&
-        (a.value || a.alt || ["submit", "reset"].includes(a.type)));
-    let parent = n.parentNode,
-      wrapped = false;
-    while (parent) {
-      if (parent.tagName === "label" && content(parent).trim()) wrapped = true;
-      parent = parent.parentNode;
-    }
-    if (!name && !wrapped)
+    if (!name)
       add(
         "Check the accessible name",
-        "Give this control a descriptive name using visible text or an associated label.",
+        "Prefer visible text or a linked label. For an icon-only control, supply a concise name that describes its action.",
+        null,
+        null,
+        "aria-label" in a || ref.length || group
+          ? null
+          : { attribute: "aria-label", offset: l.startOffset + 1 + t.length },
       );
   }
-  return { controls, issues };
+  issues.push(...hoverChecks(src, els));
+  issues.sort((a, b) => a.line - b.line);
+  return { controls: route.length, issues, route };
 }
 window.scanMarkup = inspect;
