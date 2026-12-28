@@ -209,6 +209,28 @@
         font-size: 14px;
       }
     }
+    #proof {
+      padding: 12px;
+      background: #ecf4ff;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    #target {
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    #diff {
+      word-break: break-word;
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+    #start {
+      font-size: 14px;
+      margin-right: 8px;
+    }
   </style>
   <main>
     <nav>
@@ -219,7 +241,7 @@
     <h1>Click works. Does Enter?</h1>
     <p>
       Try a real keyboard interaction, change one attribute, then repeat the
-      same action. Everything on this page runs in your browser.
+      same action. <a href="#own">Try your own button ↓</a>
     </p>
     <div class="line">
       <label for="case"><strong>Test case</strong></label
@@ -237,11 +259,12 @@
           ><span class="tag" id="tag">Original</span>
         </div>
         <div id="surface">
-          <h2>Grant application</h2>
+          <h2 id="scenario">Grant application</h2>
           <p id="guide">Click Save draft, then press Enter.</p>
           <button id="target">Save draft</button>
         </div>
         <div id="events"></div>
+        <div id="proof" role="status" hidden></div>
         <div id="status" role="status">
           Waiting for input. Use a physical keyboard for Enter and Space.
         </div>
@@ -273,18 +296,19 @@
       </section>
     </article>
     <section>
-      <small>03 / YOUR OWN CODE</small>
+      <small id="own">03 / YOUR OWN CODE</small>
       <h2>Check a button snippet</h2>
       <p>
-        Paste a native button. This static preview looks for known blockers and
-        never runs pasted scripts. Use the local runner below to verify real
-        activation.
+        Paste a standalone text button. Preview a negative tabindex or a simple
+        Enter or Space cancellation using a safe replica. Pasted scripts never
+        run. Use the local runner to test the original file.
       </p>
       <label for="snippet">HTML</label
       ><textarea id="snippet" spellcheck="false">
 &lt;button onkeydown="if(event.key==='Enter')event.preventDefault()"&gt;Save draft&lt;/button&gt;</textarea>
       <div class="line">
         <button class="primary" id="inspect">Inspect markup</button
+        ><button id="replica">Test a safe replica ↑</button
         ><button id="export">Save session report ↓</button>
       </div>
       <pre id="findings" role="status">Ready to inspect.</pre>
@@ -332,6 +356,9 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
   <script>
     const $ = (id) => document.getElementById(id),
       target = $("target");
+    let custom = "",
+      baseline = {},
+      trial = 0;
     let fixed = false,
       mode,
       events = [],
@@ -352,6 +379,8 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
     function record(key, result) {
       let msg = key + " · " + result;
       events.push({
+        trial,
+        source: custom ? "replica" : "example",
         mode,
         version: fixed ? "edited" : "original",
         key,
@@ -363,9 +392,33 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
       $("status").textContent = msg;
       if (Object.hasOwn({ Click: 1, Enter: 1, Space: 1 }, key))
         states[key] = result;
+      if (!fixed) baseline[key] = result;
+      const paired =
+        fixed &&
+        ((baseline[key] === "Skipped" && result === "Reached") ||
+          (baseline[key] === "Blocked" && result === "Activated"));
+      if (paired) {
+        $("proof").hidden = false;
+        $("proof").textContent =
+          key +
+          " · " +
+          baseline[key] +
+          " → " +
+          result +
+          " · Confirmed in this session";
+      }
       paint();
     }
     function setup(change) {
+      if (!change) {
+        baseline = {};
+        trial++;
+      }
+      $("proof").hidden = true;
+      target.textContent = custom || "Save draft";
+      $("scenario").textContent = custom
+        ? "Your button · Safe replica"
+        : "Grant application";
       fixed = change;
       states = {};
       pending = "";
@@ -400,6 +453,16 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
           : mode === "Tab"
             ? "A negative tabindex skips the button during sequential navigation. Remove it if this is a standalone action."
             : "The handler cancels a native keyboard action. Remove the cancellation and retest with the same key.";
+      if (custom) {
+        $("guide").textContent = $("guide").textContent.replace(
+          "Save draft",
+          () => custom,
+        );
+        $("diff").textContent = $("diff").textContent.replace(
+          "Save draft",
+          () => target.innerHTML,
+        );
+      }
       $("apply").disabled = fixed || mode === "clean";
       $("undo").disabled = !fixed;
       $("status").textContent = fixed
@@ -444,10 +507,17 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
           );
       }
     });
-    $("case").onchange =
-      $("reset").onclick =
-      $("undo").onclick =
-        () => setup(false);
+    $("case").onchange = () => {
+      custom = "";
+      setup(false);
+    };
+    $("reset").onclick = () => {
+      custom = "";
+      events = [];
+      $("log").replaceChildren();
+      setup(false);
+    };
+    $("undo").onclick = () => setup(false);
     $("apply").onclick = () => setup(true);
     $("inspect").onclick = () => {
       const temp = document.createElement("template");
@@ -457,7 +527,14 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
         buttons
           .map((b, i) => {
             const notes = [];
-            if (b.tabIndex < 0) notes.push("Skipped in Tab order");
+            if (b.tabIndex < 0)
+              notes.push(
+                b.closest(
+                  '[role="tab"],[role="tablist"],[role="menu"],[role="toolbar"],[role="grid"]',
+                )
+                  ? "Managed focus: check arrow keys before changing tabindex"
+                  : "Skipped in Tab order",
+              );
             if (b.disabled) notes.push("Disabled");
             if (
               !b.textContent.trim() &&
@@ -481,6 +558,54 @@ node artifacts/trial/regression.cjs artifacts/trial/candidate.html</pre>
             );
           })
           .join("\n") || "No native buttons found.";
+    };
+    $("replica").onclick = () => {
+      $("inspect").click();
+      const temp = document.createElement("template");
+      temp.innerHTML = $("snippet").value.trim();
+      const b = temp.content.firstElementChild;
+      const warn = (msg) => {
+        $("findings").textContent += "\n" + msg;
+      };
+      if (
+        temp.content.childNodes.length !== 1 ||
+        b?.localName !== "button" ||
+        b.children.length ||
+        !b.textContent.trim() ||
+        b.textContent.length > 64 ||
+        [...b.attributes].some(
+          (a) =>
+            !["id", "class", "type", "onkeydown", "tabindex"].includes(a.name),
+        )
+      )
+        return warn(
+          "Use one plain text button (up to 64 characters) with only id, class, type, tabindex or onkeydown. Complex widgets need the local runner.",
+        );
+      let value = "clean";
+      if (b.hasAttribute("tabindex")) {
+        if (b.getAttribute("tabindex") !== "-1" || b.hasAttribute("onkeydown"))
+          return warn(
+            "Use one blocker at a time. For a full test, run Chromium locally.",
+          );
+        value = "Tab";
+      }
+      if (b.hasAttribute("onkeydown")) {
+        const match = b
+          .getAttribute("onkeydown")
+          .match(
+            /^\s*if\s*\(\s*event\.key\s*===?\s*(['"])(Enter| )\1\s*\)\s*event\.preventDefault\(\)\s*;?\s*$/,
+          );
+        if (!match)
+          return warn(
+            "Handler not supported. Use the local runner for this case.",
+          );
+        value = match[2];
+      }
+      custom = b.textContent.trim();
+      $("case").value = value;
+      setup(false);
+      $("reset").focus();
+      $("case").scrollIntoView({ block: "center" });
     };
     $("export").onclick = () => {
       let a = document.createElement("a");

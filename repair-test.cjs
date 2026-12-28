@@ -29,6 +29,7 @@ try {
       "review",
     ],
     ["mixed", 'tabindex="-1" onkeydown="return false"', "review"],
+    ["managed", 'role="tab" tabindex="-1"', "review"],
     ["ok", 'class="primary"', "clean"],
   ]) {
     const root = tmp + "/" + id,
@@ -45,6 +46,11 @@ try {
       fs.existsSync(root + "/candidate.html"),
       expected === "verified",
     );
+    if (id === "managed") {
+      const report = JSON.parse(fs.readFileSync(root + "/report.json"));
+      assert.deepEqual(report.edits, []);
+      assert.match(report.proposals[0].reason, /arrow-key/);
+    }
     if (expected === "verified") {
       assert.match(
         run(1, root + "/regression.cjs", src).stderr,

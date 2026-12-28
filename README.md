@@ -19,7 +19,7 @@ The broken example intentionally returns 1. Replace its path with your own file.
 
 ## Verify a repair without changing the input
 
-The [live studio](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) demonstrates three editable keyboard failures. Its snippet inspector is static. Run the local tool for browser verification on your own trusted fixture.
+The [live studio](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) demonstrates three editable keyboard failures. Paste a single plain-text button into the studio to reproduce supported Enter, Space or Tab blockers on a safe replica. The page does not run your scripts. A confirmation appears only after the same action fails on the original and succeeds on the edited replica. Run the local tool for browser verification on your own trusted fixture.
 
 ```sh
 npm run repair -- examples/broken.html artifacts/trial
@@ -29,7 +29,7 @@ node artifacts/trial/regression.cjs examples/broken.html
 node artifacts/trial/regression.cjs artifacts/trial/candidate.html
 ```
 
-Use a fresh output folder under the repository each time. The runner probes up to 30 native buttons and 60 Tab stops per target. It checks for one click per activation on every visible enabled button. It considers only a negative tabindex of -1 or a simple inline key cancellation. Multi-statement handlers are left for review. It saves a candidate only when every retested control passes and labels and indices match. Exit 1 means review and 2 means execution error. Inspect report.json and the diff before adopting a change. Intentional focus management, dynamic pages, form results, downstream effects and assistive technology behavior require human review.
+Use a fresh output folder under the repository each time. The runner probes up to 30 native buttons and 60 Tab stops per target. It checks for one click per activation on every visible enabled button. It considers only a negative tabindex of -1 or a simple inline key cancellation. Multi-statement handlers and recognized managed-focus widgets are left for review. A tab in a tablist may intentionally require arrow keys instead of another Tab press. It saves a candidate only when every retested control passes and labels and indices match. Exit 1 means review and 2 means execution error. Inspect report.json and the diff before adopting a change. Intentional focus management, dynamic pages, form results, downstream effects and assistive technology behavior require human review.
 
 **Optional local model.** With Ollama running locally and qwen2.5-coder:7b already installed, use `npm run repair -- examples/broken.html artifacts/model --ai`. Only action outcomes and eligible attribute names go to the loopback model. It may select a change or decline. No model-generated code is executed. [See the recorded local model result](docs/ai-evidence.json). No credentials or inference service are needed in default mode.
 

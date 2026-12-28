@@ -40,7 +40,11 @@ async function probe(page, html) {
     if (!(await el.isVisible()) || !(await el.isEnabled())) continue;
     const r = await el.evaluate((e) => ({
       label: e.getAttribute("aria-label") || e.innerText || "(unnamed)",
-      tag: e.outerHTML.split(">")[0],
+      managed: Boolean(
+        e.closest(
+          '[role="tab"],[role="tablist"],[role="menu"],[role="menubar"],[role="toolbar"],[role="grid"],[role="tree"],[role="listbox"],[role="radiogroup"],[role="menuitem"],[role="option"],[role="radio"]',
+        ),
+      ),
     }));
     r.index = i;
     r.actions = {};
@@ -160,6 +164,15 @@ async function main() {
       const el = elements[r.index];
       if (!el || !el.sourceCodeLocation?.attrs || r.actions.click !== "pass")
         continue;
+      if (r.managed) {
+        proposals.push({
+          index: r.index,
+          attribute: "review",
+          reason:
+            "Managed widget: test its arrow-key and selection behavior. A skipped Tab stop may be intentional.",
+        });
+        continue;
+      }
       const options = choices(el, r);
       if (!options.length) continue;
       const pick = useAI
@@ -171,7 +184,11 @@ async function main() {
                 ? "Restore sequential keyboard focus."
                 : "Remove the simple handler that cancels native activation.",
           };
-      proposals.push({ index: r.index, ...pick });
+      proposals.push({
+        index: r.index,
+        ...pick,
+        ...(useAI ? { model: "qwen2.5-coder:7b" } : {}),
+      });
       if (!options.includes(pick.attribute)) continue;
       const loc = el.sourceCodeLocation.attrs[pick.attribute];
       if (loc)
@@ -196,10 +213,13 @@ async function main() {
       : before.some(bad) || !same || after.some(bad)
         ? "review"
         : "clean";
-    const strip = (rows) => rows.map(({ tag, ...rest }) => rest);
+    const strip = (rows) => rows.map(({ managed, ...rest }) => rest);
     const report = {
       version: 1,
-      mode: useAI && proposals.length ? "Local Qwen 2.5 Coder 7B" : "Rules",
+      mode:
+        useAI && proposals.some((p) => p.model)
+          ? "Local Qwen 2.5 Coder 7B"
+          : "Rules",
       outcome,
       before: strip(before),
       after: strip(after),

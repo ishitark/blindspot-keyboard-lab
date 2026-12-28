@@ -57,6 +57,27 @@ const assert = require("node:assert/strict"),
         .length,
       10,
     );
+    await p.click("#replica");
+    assert.match(await p.innerText("#findings"), /one plain text button/);
+    await p.fill(
+      "#snippet",
+      `<button onkeydown="if(event.key==='Enter')event.preventDefault()">Join waitlist</button>`,
+    );
+    await p.click("#replica");
+    assert.equal(await p.innerText("#target"), "Join waitlist");
+    await p.click("#target");
+    await p.keyboard.press("Enter");
+    assert.equal(await status(), "Enter · Blocked");
+    await p.click("#apply");
+    assert.equal(await p.isVisible("#proof"), false);
+    await p.click("#target");
+    await p.keyboard.press("Space");
+    assert.equal(await p.isVisible("#proof"), false);
+    await p.keyboard.press("Enter");
+    assert.match(await p.innerText("#proof"), /Blocked → Activated/);
+    await p.click("#reset");
+    assert.equal(await p.innerText("#target"), "Save draft");
+    assert.equal(await p.locator("#log li").count(), 0);
     await p.selectOption("#case", "clean");
     await p.setViewportSize({ width: 375, height: 812 });
     assert.equal(
