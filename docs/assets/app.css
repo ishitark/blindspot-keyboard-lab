@@ -1047,3 +1047,76 @@ textarea {
   text-decoration: underline;
   margin-top: 12px;
 }
+#reverse {
+  scroll-margin-top: 20px;
+  margin: 22px 0;
+}
+#reverse select {
+  font: inherit;
+  background: white;
+  color: inherit;
+  padding: 9px;
+  border: 1px solid #aeb4cc;
+  border-radius: 8px;
+}
+#reverse summary {
+  cursor: pointer;
+  color: #4334bc;
+  font-weight: 700;
+}
+#routes {
+  margin: 18px 0;
+  border-top: 1px solid #dce0ed;
+}
+#routes > div {
+  display: grid;
+  grid-template-columns: 125px 1fr 75px;
+  align-items: center;
+  padding: 16px 0;
+  gap: 10px;
+  border-bottom: 1px solid #dce0ed;
+}
+#routes ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+#routes li {
+  background: #eef0fa;
+  color: #343857;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font: 13px Plex;
+}
+#routes li + li:before {
+  content: "→ ";
+  color: #5846c4;
+}
+#routes li.target {
+  background: #ccf7db;
+  color: #154b33;
+}
+#routes b {
+  text-align: right;
+}
+@media (max-width: 800px) {
+  #routes > div {
+    grid-template-columns: 1fr auto;
+  }
+  #routes ol {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+#bothWays {
+  padding: 12px 0;
+  font-size: 14px;
+}
+#bothWays a {
+  color: #4234bd;
+  display: block;
+  margin-top: 6px;
+}

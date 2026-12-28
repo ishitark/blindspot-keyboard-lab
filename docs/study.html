@@ -9,6 +9,7 @@
       content="Follow the third Tab press in two TodoMVC implementations. Compare the unmodified build with a one-line CSS experiment."
     />
     <link rel="stylesheet" href="assets/app.css" />
+    <script src="assets/directions.js" defer></script>
     <script src="assets/study.js" defer></script>
   </head>
   <body>
@@ -53,6 +54,7 @@
           The automated mouse test deleted a task in all six trials. The
           keyboard test couldn’t reach Delete in any of them. One CSS rule
           changed the result.
+          <a class="studyTry" href="#reverse">What about Shift+Tab? ↓</a>
         </p>
       </div>
       <div class="row studybar">
@@ -98,9 +100,59 @@
         </div>
         <p id="narration" role="status"></p>
       </section>
+      <section class="body" id="reverse">
+        <div class="row">
+          <small class="meta">FOLLOW-UP · 24 RECORDED RUNS</small
+          ><a href="directions.json">Chromium traces ↗</a
+          ><a href="firefox.json">Firefox traces ↗</a>
+        </div>
+        <h2>The fix depends on which way you Tab.</h2>
+        <p>
+          Three tasks, one goal. Delete the middle task without touching the
+          others. Switch direction to see where the browser actually moved
+          focus.
+        </p>
+        <div class="row">
+          <div class="tabs" id="direction">
+            <button aria-pressed="true">Shift+Tab</button
+            ><button aria-pressed="false">Tab</button>
+          </div>
+          <label
+            >Build
+            <select id="engine">
+              <option value="javascript-es5">JavaScript ES5</option>
+              <option value="jquery">jQuery</option>
+            </select></label
+          >
+        </div>
+        <div id="routes" aria-live="polite"></div>
+        <p id="aftermath"></p>
+        <p>
+          Chromium and Firefox followed the same paths in all 12 comparisons.
+          Irys Workbench reviewed the original results and suggested checking
+          other browsers, reverse navigation and focus after deletion. These
+          runs use real browser input. Screen reader behavior remains untested.
+        </p>
+        <details>
+          <summary>Why does the first patch fail in reverse?</summary>
+          <p>
+            Coming from the filters, the browser decides where to move before
+            the row has focus. Delete is still hidden. Once the checkbox gets
+            focus, Delete appears behind you. Keeping the action visible puts it
+            in the tab order from either direction.
+          </p>
+          <pre class="csspatch">.todo-list li .destroy { display: block; }</pre>
+          <p>
+            These are separate local experiments on the same pinned builds. Each
+            route ran once per browser with the pointer outside the list.
+            Neither CSS rule controls focus after removal. A production repair
+            should also manage focus and give the button an accessible name.
+          </p>
+        </details>
+      </section>
       <div class="compare more">
         <section class="body">
-          <small class="meta">THE CHANGE</small>
+          <small class="meta">FIRST EXPERIMENT</small>
           <h2>Show the action on focus, too.</h2>
           <p>
             The original rule shows the button when the pointer hovers over the

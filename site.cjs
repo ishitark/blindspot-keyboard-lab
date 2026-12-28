@@ -32,3 +32,13 @@ for (const [source, target] of [
     ),
   );
 }
+const directions = JSON.parse(fs.readFileSync("docs/directions.json", "utf8"));
+require("node:assert/strict").deepEqual(
+  directions.results,
+  JSON.parse(fs.readFileSync("docs/firefox.json", "utf8")).results,
+  "Browser paths differ. Update the shared comparison before publishing.",
+);
+fs.writeFileSync(
+  "docs/assets/directions.js",
+  "const directionEvidence = " + JSON.stringify(directions) + ";\n",
+);

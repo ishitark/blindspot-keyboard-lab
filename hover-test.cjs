@@ -48,6 +48,28 @@ const { chromium } = require("playwright"),
     }
     await page.click("#undo");
     assert.match(await page.innerText("#summary"), /1 FLAGS?/);
+    await page.check("#alwaysShow");
+    assert.doesNotMatch(await page.innerText("#diff"), /focus-within/);
+    await page.click("#fix");
+    const saved = page.waitForEvent("download");
+    await page.click("#save");
+    const visible = fs.readFileSync(await (await saved).path(), "utf8");
+    for (const [markup, expected] of [
+      [edited, "INPUT"],
+      [visible, "BUTTON"],
+    ]) {
+      await challenge.goto("about:blank");
+      await challenge.setContent(markup + '<a href="#end">End</a>');
+      await challenge.mouse.move(0, 0);
+      await challenge.locator("a").focus();
+      await challenge.keyboard.press("Shift+Tab");
+      assert.equal(
+        await challenge.evaluate(() => document.activeElement.tagName),
+        expected,
+      );
+    }
+    await page.click("#undo");
+    assert.equal(await page.inputValue("#input"), original);
     const variants = [
       [
         original.replace(

@@ -129,6 +129,20 @@ const { chromium } = require("playwright"),
           assert.match(await t("focusOld"), /All filter/);
           assert.match(await t("focusNew"), /Delete button/);
         }
+        for (const engine of ["jquery", "javascript-es5"]) {
+          await page.selectOption("#engine", engine);
+          for (const [i, count] of [
+            [0, 1],
+            [1, 2],
+          ]) {
+            await page.locator("#direction button").nth(i).click();
+            assert.equal(await page.locator("#routes .target").count(), count);
+            assert.match(
+              await t("aftermath"),
+              engine === "jquery" ? /new task input/ : /page body/,
+            );
+          }
+        }
         await page.click("#play");
         await page.waitForFunction(
           () =>

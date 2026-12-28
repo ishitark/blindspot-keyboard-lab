@@ -42,3 +42,19 @@ node research/todomvc.cjs artifacts/todomvc --model
 The diagnosis step accepts a narrow CSS grammar. No arbitrary model-generated script is executed. The validation step saves artifacts/model-validation.json only when all test conditions match the expected outcomes. Model versions and hardware can affect suggestions. Do not overwrite recorded evidence with an unverified result.
 
 To rebuild the linked [Irys evidence](../docs/study-evidence.json) from the included recorded files, run `node research/record.mjs`. This creates a local Blackboard, checks that the recorded outcomes and manual run agree and writes three linked observations. On repeated runs, the local entry identifiers advance. These are evidence references, not user analytics.
+
+## Three-task follow-up
+
+From the same checkout, run these commands in the BlindSpot root.
+
+```sh
+npx playwright install firefox
+node research/directions.cjs artifacts/todomvc
+node research/directions.cjs artifacts/todomvc --firefox
+npm run build
+node research/record.mjs
+```
+
+Each browser runs 12 isolated routes. Two implementations × three styles × two directions. The script seeds First, Middle and Last, parks the pointer away from the rows and focuses either the input or the All filter. It presses Tab or Shift+Tab until the middle Delete receives focus or the opposite boundary is reached, with a 12-key cap. Enter must leave exactly First and Last. The script records immediate focus without moving it after deletion.
+
+Inspect [Chromium](../docs/directions.json) and [Firefox](../docs/firefox.json). The shared visualization builds only when all recorded paths match. If a browser changes behavior, keep the divergent raw results and update the comparison before release. This is one run per combination, separate from the 36 single-task trials.

@@ -17,6 +17,32 @@ assert.ok(
       r.passes === (r.variant === "upstream" && r.journey === "delete" ? 0 : 3),
   ),
 );
+const navigation = ["directions", "firefox"].map((file) =>
+  JSON.parse(fs.readFileSync("docs/" + file + ".json", "utf8")),
+);
+for (const report of navigation) {
+  assert.equal(report.revision, tested.revision);
+  assert.equal(report.styles.focus, suggestion.css);
+  assert.equal(report.results.length, 12);
+  for (const framework of ["javascript-es5", "jquery"])
+    for (const mode of ["original", "focus", "visible"])
+      for (const direction of ["forward", "reverse"]) {
+        const row = report.results.find(
+          (r) =>
+            r.framework === framework &&
+            r.mode === mode &&
+            r.direction === direction,
+        );
+        const expected =
+          mode === "visible" || (mode === "focus" && direction === "forward");
+        assert.equal(row.deleted, expected);
+        assert.equal(row.trace.includes("Middle delete"), expected);
+        assert.deepEqual(
+          row.remaining,
+          expected ? ["First", "Last"] : ["First", "Middle", "Last"],
+        );
+      }
+}
 const id = "blindspot-field-study",
   date = new Date().toISOString();
 const board = loadState(id) || {
@@ -35,9 +61,9 @@ const previous = board.iteration++,
 board.documents.push({
   id: doc,
   name: "Evidence for " + tested.revision,
-  text: JSON.stringify({ suggestion, ...tested }),
-  sections: ["baseline", "recommendation", "validation"],
-  sections_read: ["baseline", "recommendation", "validation"],
+  text: JSON.stringify({ suggestion, ...tested, navigation }),
+  sections: ["baseline", "recommendation", "validation", "navigation"],
+  sections_read: ["baseline", "recommendation", "validation", "navigation"],
   read_status: "read",
 });
 function record(section, type, label, content, evidence, supports = []) {
@@ -85,9 +111,17 @@ const verification = record(
   rows("focus-within"),
   [baseline.id, proposal.id],
 );
+const counterexample = record(
+  "navigation",
+  "observation",
+  "Reverse navigation",
+  "The focus rule skipped Delete in reverse in both builds and browsers. Keeping Delete visible worked from either direction in these runs.",
+  navigation,
+  [verification.id],
+);
 board.updated_at = date;
 saveState(board);
-const excerpt = [baseline, proposal, verification].map(
+const excerpt = [baseline, proposal, verification, counterexample].map(
   ({ label, id, content, source, supports_entries }) => ({
     id,
     label,

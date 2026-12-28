@@ -66,3 +66,52 @@ el("play").onclick = () => {
   }, 1600);
 };
 render();
+
+let direction = "reverse";
+function showRoutes() {
+  const rows = directionEvidence.results.filter(
+    (r) => r.framework === el("engine").value && r.direction === direction,
+  );
+  const names = {
+    original: "Hover only",
+    focus: "Focus within",
+    visible: "Always visible",
+  };
+  const list = el("routes");
+  list.replaceChildren();
+  for (const row of rows) {
+    const track = document.createElement("div"),
+      heading = document.createElement("strong"),
+      path = document.createElement("ol"),
+      result = document.createElement("b");
+    heading.textContent = names[row.mode];
+    path.setAttribute("aria-label", heading.textContent + " focus order");
+    for (const step of row.trace) {
+      const item = document.createElement("li");
+      item.textContent = step;
+      if (step === "Middle delete") item.className = "target";
+      path.append(item);
+    }
+    result.textContent = row.deleted ? "Deleted" : "Skipped";
+    result.className = row.deleted ? "pass" : "fail";
+    track.append(heading, path, result);
+    list.append(track);
+  }
+  const last = rows.find((r) => r.mode === "visible");
+  el("aftermath").textContent =
+    "After deletion, First and Last remained. Focus moved to " +
+    (last.focusAfter === "body" ? "the page body" : "the new task input") +
+    ". Neither remaining task had focus.";
+  Array.from(el("direction").children).forEach((b, i) =>
+    b.setAttribute("aria-pressed", i === Number(direction === "forward")),
+  );
+}
+Array.from(el("direction").children).forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      direction = i ? "forward" : "reverse";
+      showRoutes();
+    }),
+);
+el("engine").onchange = showRoutes;
+showRoutes();

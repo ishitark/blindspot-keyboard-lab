@@ -86,6 +86,7 @@ export function hoverChecks(src, nodes) {
         display: display.value.trim().toLowerCase(),
         start: offset + rule.source.start.offset,
         line: location.startTag.endLine + rule.source.start.line - 1,
+        important: display.important,
         only: rule.nodes.length === 1 && !display.important,
       });
     }
@@ -133,8 +134,19 @@ export function hoverChecks(src, nodes) {
       line: row.line,
       title: "Action appears only on hover",
       detail: ready
-        ? "The row contains an earlier focusable control. Keep hover and reveal the action when focus enters the row. Verify the Tab path in a browser."
+        ? "This change helps forward Tab. Shift+Tab can still skip the action when entering from below. For both directions, consider keeping it visible. Test focus after activation."
         : "This display rule has no matching focus rule. Check that focus can first enter the row. Keep the action visible if the row has no other focus target.",
+      visibleEdit:
+        ready &&
+        all
+          .filter((x) => x.selector === base)
+          .every((x) => !x.important && x.start < row.start)
+          ? {
+              ...edit,
+              addition: base,
+              action: "Keep the action visible in both directions",
+            }
+          : null,
       edit,
     });
   }

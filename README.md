@@ -10,6 +10,12 @@ We ran unmodified TodoMVC builds for JavaScript ES5 and jQuery. Mouse deletion p
 
 [Step through the focus captures](https://ishitark.github.io/blindspot-keyboard-lab/study.html) · [Try the hover example](https://ishitark.github.io/blindspot-keyboard-lab/index.html#hover) · [Reproduce the 36-trial experiment](research/README.md)
 
+### The first repair still skipped Delete
+
+[Compare Tab and Shift+Tab](https://ishitark.github.io/blindspot-keyboard-lab/study.html#reverse). In a three-task list, the focus rule let us delete the middle task going forward. Approaching from the filters in reverse skipped Delete in both implementations. Keeping the action visible worked both ways. Focus then landed on the page body in ES5 or the new-task input in jQuery. The inspector lets you preview and export either approach for supported inline styles.
+
+Irys Workbench reviewed the public single-task results and recommended multi-task, reverse, post-delete and cross-browser checks. We had already started the first three. We then ran Firefox. All 12 routes matched Chromium. The [Blackboard evidence](docs/study-evidence.json) links this counterexample to the initial retest. These measurements do not establish screen reader compatibility or accessibility conformance.
+
 ### How Irys is used
 
 BlindSpot uses [Irys Stateful Swarms](https://github.com/dl1683/irys-stateful-swarms) through its local Blackboard package. The [study recorder](research/record.mjs) links source observations, a local Qwen recommendation and verified outcomes as three typed entries. Inspect the [Irys evidence links](docs/study-evidence.json) and [model prompt and Chromium results](docs/model-validation.json). The [history module](memory.mjs) compares repeated project audits, and the [lab recorder](publish-local.mjs) preserves each interaction experiment. The optional model runs separately in Ollama. No hosted account, paid API or inference server is required to reproduce the browser checks.

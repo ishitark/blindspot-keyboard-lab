@@ -3,29 +3,38 @@
   "model": "qwen2.5-coder:7b",
   "entries": [
     {
-      "id": "e1",
+      "id": "e4",
       "label": "Observed failure",
       "content": "Mouse deletion passed 6/6. Tab could not reach Delete in 6/6 trials.",
       "section": "baseline",
       "links": []
     },
     {
-      "id": "e2",
+      "id": "e5",
       "label": "Model output",
       "content": ".todo-list li:focus-within .destroy { display: block; }",
       "section": "recommendation",
       "links": [
-        "e1"
+        "e4"
       ]
     },
     {
-      "id": "e3",
+      "id": "e6",
       "label": "Browser retest",
       "content": "Keyboard deletion passed 6/6. Mouse deletion and keyboard completion both stayed at 6/6.",
       "section": "validation",
       "links": [
-        "e1",
-        "e2"
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "id": "e7",
+      "label": "Reverse navigation",
+      "content": "The focus rule skipped Delete in reverse in both builds and browsers. Keeping Delete visible worked from either direction in these runs.",
+      "section": "navigation",
+      "links": [
+        "e6"
       ]
     }
   ]

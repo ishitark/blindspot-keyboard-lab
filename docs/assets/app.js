@@ -226,6 +226,8 @@ function view(isOwn) {
   txt("type", own ? "STATIC MARKUP" : "INTERACTIVE SAMPLE");
   $("message").textContent = "";
   $("pill").className = "pill";
+  $("bothWays").hidden = true;
+  txt("language", "HTML");
   $("fix").hidden = false;
   $("diffbox").hidden = false;
   if (own) return inspect();
@@ -396,6 +398,9 @@ function inspect() {
   const issues = audit.issues;
   idx = Math.min(idx, Math.max(0, issues.length - 1));
   const item = issues[idx];
+  $("bothWays").hidden = !item?.visibleEdit;
+  $("alwaysShow").checked = false;
+  txt("language", item?.tag === "style" ? "CSS" : "HTML");
   txt("filename", filename);
   txt("summary", audit.controls + " CONTROLS · " + issues.length + " FLAGS");
   txt("line", item ? "LINE " + item.line : "STATIC CHECK");
@@ -476,11 +481,7 @@ function inspect() {
   $("save").hidden = !stack.length;
   if (item?.edit) {
     txt("diffTitle", "Proposed change");
-    const { start, end, action } = item.edit;
-    diff([
-      "− " + src.slice(start, end),
-      "+ " + (item.edit.addition || action + " from <" + item.tag + ">"),
-    ]);
+    previewEdit(item);
     txt("fix", "Apply & rescan →");
   }
   txt(
@@ -492,10 +493,23 @@ function inspect() {
       "Static checks only. The saved HTML retains any original scripts.",
   );
 }
+function chosenEdit(item) {
+  return item?.visibleEdit && $("alwaysShow").checked
+    ? item.visibleEdit
+    : item?.edit;
+}
+function previewEdit(item) {
+  const { start, end, action, addition } = chosenEdit(item);
+  diff([
+    "− " + src.slice(start, end),
+    "+ " + (addition || action + " from <" + item.tag + ">"),
+  ]);
+}
+$("alwaysShow").onchange = () => previewEdit(audit.issues[idx]);
 function apply() {
   if (own) {
     const item = audit.issues[idx];
-    const edit = item?.edit || fillChange();
+    const edit = chosenEdit(item) || fillChange();
     if (!edit) return;
     if (stack.length >= 30) {
       txt(
