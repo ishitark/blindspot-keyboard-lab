@@ -1,8 +1,16 @@
 # BlindSpot · Would your tests catch a broken keyboard interaction?
 
-[Try a live repair](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Try the keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/) · [Watch the narrated demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
+[Try a live repair](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Inspect HTML](https://ishitark.github.io/blindspot-keyboard-lab/) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Watch the narrated demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
 
 A dialog opens. Escape does nothing. A scan still reports zero violations. BlindSpot lets you replay the failure and copy a Playwright assertion that distinguishes the working and broken versions.
+
+## Try it in 20 seconds
+
+1. Click **Check in**, then press Enter while the button has focus.
+2. Select **Apply fix & retest** and press Enter again. The workspace will confirm a paired result only if you first observed the blocked key.
+3. Choose **Inspect my HTML** and load the example or your own file. Review each source change, rescan and export a copy.
+
+The browser inspector parses up to 500 KB of UTF-8 HTML with parse5. It does not render the file or execute its scripts. Static flags are heuristics, not a live test. Your downloaded HTML retains the source scripts, so open only trusted files. The JSON export omits source text. Run `npm run build` to rebuild the scanner and replay page, and `node workspace-test.cjs` to check the upload and demo flows.
 
 ## Check your own buttons
 

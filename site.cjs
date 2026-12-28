@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const source = fs.readFileSync("BlindSpot.html", "utf8");
 fs.writeFileSync(
-  "docs/index.html",
+  "docs/replay.html",
   source
     .replace(
       "<button id=download>",
