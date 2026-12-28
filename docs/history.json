@@ -1,0 +1,41 @@
+[
+  {
+    "run": 1,
+    "history": [
+      {
+        "key": "button-0",
+        "state": "first seen"
+      },
+      {
+        "key": "button-1",
+        "state": "first seen"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "history": [
+      {
+        "key": "button-0",
+        "state": "unchanged"
+      },
+      {
+        "key": "button-1",
+        "state": "resolved in input"
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "history": [
+      {
+        "key": "button-0",
+        "state": "unchanged"
+      },
+      {
+        "key": "button-1",
+        "state": "regressed"
+      }
+    ]
+  }
+]

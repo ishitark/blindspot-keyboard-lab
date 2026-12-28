@@ -1,6 +1,6 @@
 # BlindSpot · Would your tests catch a broken keyboard interaction?
 
-[Try the keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/) · [Watch the 83-second demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
+[Try a live repair](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Try the keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/) · [Watch the narrated demo](https://ishitark.github.io/blindspot-keyboard-lab/demo.mp4) · [Read the evidence](evidence.json)
 
 A dialog opens. Escape does nothing. A scan still reports zero violations. BlindSpot lets you replay the failure and copy a Playwright assertion that distinguishes the working and broken versions.
 
@@ -16,6 +16,26 @@ npm run check -- examples/broken.html
 ```
 
 The broken example intentionally returns 1. Replace its path with your own file. The checker compares mouse, Enter and Space click events for visible enabled native buttons. It uses up to 100 Tab presses per target. Exit 0 means matching activation, 1 means review, and 2 means an input or execution error. Network requests are blocked. This tool executes page scripts, so only run it on your own trusted test fixtures. It cannot confirm downstream business outcomes or handle multi-page flows.
+
+## Verify a repair without changing the input
+
+The [live studio](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) demonstrates three editable keyboard failures. Its snippet inspector is static. Run the local tool for browser verification on your own trusted fixture.
+
+```sh
+npm run repair -- examples/broken.html artifacts/trial
+# Expect this first test to fail on Save draft.
+node artifacts/trial/regression.cjs examples/broken.html
+# Then run the same test against the proposed copy.
+node artifacts/trial/regression.cjs artifacts/trial/candidate.html
+```
+
+Use a fresh output folder under the repository each time. The runner probes up to 30 native buttons and 60 Tab stops per target. It checks for one click per activation on every visible enabled button. It considers only a negative tabindex of -1 or a simple inline key cancellation. Multi-statement handlers are left for review. It saves a candidate only when every retested control passes and labels and indices match. Exit 1 means review and 2 means execution error. Inspect report.json and the diff before adopting a change. Intentional focus management, dynamic pages, form results, downstream effects and assistive technology behavior require human review.
+
+**Optional local model.** With Ollama running locally and qwen2.5-coder:7b already installed, use `npm run repair -- examples/broken.html artifacts/model --ai`. Only action outcomes and eligible attribute names go to the loopback model. It may select a change or decline. No model-generated code is executed. [See the recorded local model result](docs/ai-evidence.json). No credentials or inference service are needed in default mode.
+
+**Irys repair history.** Set BLINDSPOT_PROJECT to a short project name before successive runs on the same fixture. Blackboard stores action outcomes by button index in .blackboard. Keep order stable. Resolved means the new input passed, not just that a candidate exists. [See the three-run example](docs/history.json). Keep generated reports private when working on nonpublic pages.
+
+Run `npm run test:repair` and `node studio-test.cjs` for regression coverage.
 
 ## Reproduce the experiment
 

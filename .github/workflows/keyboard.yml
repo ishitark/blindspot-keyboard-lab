@@ -23,3 +23,5 @@ jobs:
           node check.cjs examples/broken.html || status=$?
           test "$status" = 1
           node check.cjs examples/fixed.html
+
+      - run: npm run test:repair && node studio-test.cjs

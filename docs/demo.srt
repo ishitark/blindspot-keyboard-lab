@@ -1,84 +1,104 @@
 1
-00:00:00,000 --> 00:00:05,495
-BlindSpot tests whether your accessibility checks catch broken keyboard interactions.
+00:00:00,000 --> 00:00:04,930
+I can save my draft with a mouse. Watch what happens when I press Enter.
 
 2
-00:00:05,595 --> 00:00:11,110
-The scan found no violations. Can a keyboard user close this dialog?
+00:00:05,030 --> 00:00:09,370
+The button has focus, but its keyboard handler blocks the action.
 
 3
-00:00:11,210 --> 00:00:14,665
-Replay the same keys in two browser sessions.
+00:00:09,470 --> 00:00:14,000
+In the live studio, I remove that handler from a copy.
 
 4
-00:00:14,765 --> 00:00:17,080
-Tab focuses Edit address.
+00:00:14,100 --> 00:00:17,965
+Now a click, Enter and Space each activate the button.
 
 5
-00:00:17,180 --> 00:00:19,725
-Enter opens both dialogs.
+00:00:18,065 --> 00:00:24,005
+In a separate local run, a coding model selected this edit. Chromium verified the result.
 
 6
-00:00:19,825 --> 00:00:24,800
-Escape closes only the original. The broken dialog stays open.
+00:00:24,105 --> 00:00:30,360
+Irys Blackboard tracked the issue, its resolution, and its return when I restored the original.
 
 7
-00:00:24,900 --> 00:00:27,320
-What happens after saving?
+00:00:30,460 --> 00:00:37,725
+Here is a recorded experiment. The scan found no violations. Can a keyboard user close this dialog?
 
 8
-00:00:27,420 --> 00:00:29,725
-Tab reaches the edit button.
+00:00:37,825 --> 00:00:41,280
+Replay the same keys in two browser sessions.
 
 9
-00:00:29,825 --> 00:00:32,105
-Enter opens the editor.
+00:00:41,380 --> 00:00:43,695
+Tab focuses Edit address.
 
 10
-00:00:32,205 --> 00:00:36,360
-Both dialogs close, but only one restores keyboard focus.
+00:00:43,795 --> 00:00:46,340
+Enter opens both dialogs.
 
 11
-00:00:36,460 --> 00:00:39,950
-Some defects are invisible in screenshots.
+00:00:46,440 --> 00:00:51,415
+Escape closes only the original. The broken dialog stays open.
 
 12
-00:00:40,050 --> 00:00:42,860
-Tab focuses the disclosure button.
+00:00:51,515 --> 00:00:53,935
+What happens after saving?
 
 13
-00:00:42,960 --> 00:00:47,135
-Both panels open. The broken one still reports aria-expanded=false.
+00:00:54,035 --> 00:00:56,340
+Tab reaches the edit button.
 
 14
-00:00:47,235 --> 00:00:51,505
-We also tested an open source tab component from GitHub.
+00:00:56,440 --> 00:00:58,720
+Enter opens the editor.
 
 15
-00:00:51,605 --> 00:00:55,380
-We deliberately blocked an arrow key in our test page.
+00:00:58,820 --> 00:01:02,975
+Both dialogs close, but only one restores keyboard focus.
 
 16
-00:00:55,480 --> 00:01:00,715
-The original switches tabs. The injected fault leaves the user on Profile.
+00:01:03,075 --> 00:01:06,565
+Some defects are invisible in screenshots.
 
 17
-00:01:00,815 --> 00:01:04,320
-A missing button name gives us a positive control.
+00:01:06,665 --> 00:01:09,475
+Tab focuses the disclosure button.
 
 18
-00:01:04,420 --> 00:01:07,310
-Here axe catches the defect, too.
+00:01:09,575 --> 00:01:13,750
+Both panels open. The broken one still reports aria-expanded=false.
 
 19
-00:01:07,410 --> 00:01:12,600
-Each generated check passed on the original and failed on its paired mutation.
+00:01:13,850 --> 00:01:18,120
+We also tested an open source tab component from GitHub.
 
 20
-00:01:12,700 --> 00:01:17,620
-Irys Blackboard keeps the evidence locally and compares it across runs.
+00:01:18,220 --> 00:01:21,995
+We deliberately blocked an arrow key in our test page.
 
 21
-00:01:17,720 --> 00:01:23,420
+00:01:22,095 --> 00:01:27,330
+The original switches tabs. The injected fault leaves the user on Profile.
+
+22
+00:01:27,430 --> 00:01:30,935
+A missing button name gives us a positive control.
+
+23
+00:01:31,035 --> 00:01:33,925
+Here axe catches the defect, too.
+
+24
+00:01:34,025 --> 00:01:39,215
+Each generated check passed on the original and failed on its paired mutation.
+
+25
+00:01:39,315 --> 00:01:44,235
+Irys Blackboard keeps the evidence locally and compares it across runs.
+
+26
+00:01:44,335 --> 00:01:50,035
 These twelve controlled examples show why interaction tests belong alongside scans.
 

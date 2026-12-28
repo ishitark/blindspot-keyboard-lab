@@ -1,17 +1,20 @@
 {
   "name": "blindspot-local",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "test": "node audit.cjs",
     "verify": "node verify.cjs",
     "lab": "node lab.cjs && node publish-local.mjs",
     "check": "node check.cjs",
-    "smoke": "node smoke.cjs"
+    "smoke": "node smoke.cjs",
+    "repair": "node repair.cjs",
+    "test:repair": "node repair-test.cjs"
   },
   "dependencies": {
     "@iqidis/blackboard-mcp": "0.2.4",
     "axe-core": "4.14.1",
+    "parse5": "7.3.0",
     "playwright": "1.66.1"
   },
   "devDependencies": {

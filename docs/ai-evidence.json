@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "mode": "Local Qwen 2.5 Coder 7B",
+  "outcome": "verified",
+  "before": [
+    {
+      "label": "Start application",
+      "index": 0,
+      "actions": {
+        "click": "pass",
+        "Enter": "pass",
+        "Space": "pass"
+      }
+    },
+    {
+      "label": "Save draft",
+      "index": 1,
+      "actions": {
+        "click": "pass",
+        "Enter": "blocked",
+        "Space": "pass"
+      }
+    }
+  ],
+  "after": [
+    {
+      "label": "Start application",
+      "index": 0,
+      "actions": {
+        "click": "pass",
+        "Enter": "pass",
+        "Space": "pass"
+      }
+    },
+    {
+      "label": "Save draft",
+      "index": 1,
+      "actions": {
+        "click": "pass",
+        "Enter": "pass",
+        "Space": "pass"
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "index": 1,
+      "attribute": "onkeydown",
+      "reason": "It cancels default actions."
+    }
+  ],
+  "edits": [
+    {
+      "start": 120,
+      "end": 187,
+      "removed": "onkeydown=\"if(event.key===&quot;Enter&quot;)event.preventDefault()\""
+    }
+  ]
+}
