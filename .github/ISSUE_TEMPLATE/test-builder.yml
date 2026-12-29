@@ -1,0 +1,41 @@
+name: Playwright test builder feedback
+description: Record an actual test run or a blocker. You can leave out project details.
+title: "[Test builder] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report will be public. Never include private URLs, internal selectors, user data, credentials or local file paths. A failed setup is useful feedback."
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: What is your connection to BlindSpot?
+      options:
+        - Independent visitor
+        - Project author or contributor
+        - Prefer not to say
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How far did you get?
+      options:
+        - I could not get started
+        - I generated a check but did not run it
+        - I ran the built-in example only
+        - I ran a custom check on a separate test page
+        - I added the check to a project test suite
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+      description: Include the keyboard direction and what you would change. Omit private information.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public pull request or test link, if available
+      description: Optional. Only link a public change you are comfortable sharing.

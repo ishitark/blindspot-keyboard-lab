@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Build a Playwright keyboard test · BlindSpot</title>
+    <link rel="stylesheet" href="assets/app.css" />
+    <link rel="stylesheet" href="assets/challenge.css" />
+    <script defer src="assets/builder.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./" class="brand"
+          ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#5043ed" />
+            <g fill="none" stroke="white" stroke-width="2.6">
+              <circle
+                cx="17"
+                cy="17"
+                r="10"
+                stroke-dasharray="47 16"
+                transform="rotate(35 17 17)"
+              />
+              <circle cx="17" cy="17" r="5" />
+            </g>
+            <circle cx="26" cy="10" r="3" fill="#c6ff8a" /></svg
+          >BlindSpot</a
+        >
+        <div class="links">
+          <a href="./">Challenge</a>
+          <a href="workspace.html">Workspace</a
+          ><a href="study.html">Field study</a
+          ><a href="replay.html">Replay lab</a
+          ><a href="audit.html">Benchmarks</a
+          ><a href="studio.html">Repair studio</a>
+        </div>
+        <a class="git" href="https://github.com/ishitark/blindspot-keyboard-lab"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main class="tool">
+      <div class="kicker"><i></i> FOR FRONTEND TEAMS · PLAYWRIGHT</div>
+      <h1>Test your own tab order.</h1>
+      <section class="tasks">
+        <h2>Where should focus land?</h2>
+        <p>
+          Choose a starting control and the action you expect to reach. Use CSS
+          selectors from your test page. The generated check moves focus without
+          pressing Enter or clicking the action.
+        </p>
+        <form id="settings" autocomplete="off">
+          <div class="fields">
+            <label
+              >Starting selector<input
+                required
+                id="origin"
+                maxlength="240"
+                value="#after-list"
+            /></label>
+            <label
+              >Expected selector<input
+                required
+                id="destination"
+                maxlength="240"
+                value="#remove-middle"
+            /></label>
+            <label
+              >Direction<select id="key">
+                <option>Shift+Tab</option>
+                <option>Tab</option>
+              </select></label
+            >
+            <label
+              >Number of presses<input
+                required
+                type="number"
+                id="count"
+                min="1"
+                max="50"
+                value="3"
+            /></label>
+          </div>
+          <div class="paths">
+            <button type="reset">Restore example</button
+            ><button type="button" id="clear">Clear selectors</button>
+          </div>
+          <p id="hint" role="status"></p>
+          <h2>Your regression check</h2>
+          <p>
+            Only this browser sees your selectors. Inspect the code before
+            saving it. Use a test environment with disposable data, since focus
+            handlers can change app state.
+          </p>
+          <label for="code">Generated Node.js file</label
+          ><textarea id="code" rows="10" readonly spellcheck="false"></textarea>
+          <button id="save" class="go" type="submit">
+            Download focus-check.cjs ↓
+          </button>
+          <button id="copy" type="button">Copy code</button>
+          <p id="status" role="status"></p>
+        </form>
+      </section>
+      <section class="session">
+        <h2>Run it in your project</h2>
+        <p>
+          Save the file beside a Playwright test. After opening your page and
+          setting up its data, call the check with the existing page object.
+        </p>
+        <pre>
+const checkFocus = require("./focus-check.cjs");
+await checkFocus(page);</pre>
+        <p>
+          With the example selectors, you can also run the file directly in a
+          Node.js project with Playwright and Chromium installed. The built-in
+          example uses a temporary three-item list.
+        </p>
+        <pre>
+node focus-check.cjs
+node focus-check.cjs --broken</pre>
+        <p>
+          The first command should pass. The second should fail because a hidden
+          action drops out of the tab order. Custom selectors require your own
+          page.
+        </p>
+        <a href="compare.html">Compare the interactions →</a>
+      </section>
+      <section class="session">
+        <h2>Did the check work in your project?</h2>
+        <p>
+          Report a setup problem, an example run or use in a real test suite.
+          The GitHub form is optional and public. No selectors or code are
+          copied to it.
+        </p>
+        <a
+          href="https://github.com/ishitark/blindspot-keyboard-lab/issues/new?template=test-builder.yml"
+          >Open the feedback form ↗</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

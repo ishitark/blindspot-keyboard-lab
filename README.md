@@ -10,6 +10,33 @@ Choose **Start here** and press Shift+Tab twice. Switch to **Full repair**, choo
 
 [Repair studio](https://ishitark.github.io/blindspot-keyboard-lab/studio.html) · [Keyboard lab](https://ishitark.github.io/blindspot-keyboard-lab/replay.html) · [Benchmark evidence](evidence.json)
 
+## Pick a starting point
+
+| What you need | Start here | What you get |
+| --- | --- | --- |
+| Check a change before merging | [Build a Playwright check](https://ishitark.github.io/blindspot-keyboard-lab/builder.html) | A local Node.js module for your own selectors |
+| Compare two interactions without seeing the labels first | [Try both lists](https://ishitark.github.io/blindspot-keyboard-lab/compare.html) | A private, discardable report that includes incomplete attempts |
+| Review a static page | [Inspect HTML](https://ishitark.github.io/blindspot-keyboard-lab/workspace.html) | A reviewable edit and a copy you can retest |
+
+### Run your first check
+
+In a project with Playwright and Chromium installed, download the example from the builder and run these commands in its directory.
+
+```sh
+node focus-check.cjs
+node focus-check.cjs --broken
+```
+
+The second command should exit with an error. Then enter your own selectors in the builder, download the custom module and import it into an existing test after preparing the page. The check moves focus without activating the target. Keep sensitive selectors local.
+
+```js
+const checkFocus = require("./focus-check.cjs");
+// Inside your existing Playwright test, after rendering the component
+await checkFocus(page);
+```
+
+[Report a setup blocker or a real project run](https://github.com/ishitark/blindspot-keyboard-lab/issues/new?template=test-builder.yml). The form is public. No submission is required to use the tool.
+
 ## Use it in a frontend pull request
 
 For frontend maintainers reviewing a change to row actions, a click test can miss keyboard regressions. Run the [standalone check](docs/reverse-delete.cjs) in this checkout with Playwright Chromium installed. It defaults to the public sandbox and uses disposable tasks.
@@ -20,6 +47,12 @@ node docs/reverse-delete.cjs        # full repair passes
 ```
 
 Import `checkReverseDelete` into your own test, pass locators for a seeded list and adjust the expected task names and number of key presses. Use a test environment with disposable data. The check presses Enter once the intended button has focus. The inspector's CSS edits alone do not implement focus recovery.
+
+## Evaluating adoption
+
+The comparison varies the presentation order, withholds repair labels until preference is recorded and reports activation method separately from use of Shift+Tab. The visible controls differ, so this is not a blinded trial. It cannot prove which direction was used for every step. No results are uploaded automatically. A visitor can discard the report, copy it or open a GitHub draft.
+
+Keep comparison feedback, self-reported project use and independently inspectable project adoption separate. A public change incorporating a custom check can substantiate adoption. A download, clone, automated test, preference or author run cannot. Count repeat reports by the same person once per outcome and retain incomplete attempts. Volunteers who publish feedback are self-selected.
 
 ## Evidence and limits
 

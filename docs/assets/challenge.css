@@ -505,3 +505,126 @@ body :focus-visible {
     font-size: 21px;
   }
 }
+.paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #c4fa93;
+}
+.tool {
+  max-width: 880px;
+  padding-block: 42px;
+}
+.tool h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -0.05em;
+  margin: 14px 0 24px;
+}
+.tool section {
+  padding: clamp(18px, 4vw, 34px);
+  border-radius: 20px;
+}
+.tool h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.tool label {
+  display: block;
+  font-weight: 750;
+}
+.tool select,
+.tool textarea,
+.tool input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: #191932;
+  background: #f4f4fd;
+  padding: 12px;
+  border: 1px solid #8586a4;
+  border-radius: 9px;
+  margin: 6px 0 18px;
+}
+.tool textarea {
+  font: 13px/1.6 Plex;
+  resize: vertical;
+}
+.tool .go {
+  background: #4734bc;
+  color: white;
+  margin: 5px 10px 5px 0;
+}
+.tool .paths {
+  color: #242143;
+}
+.tool #leave {
+  margin-top: 18px;
+  background: none;
+  color: #ddd9ff;
+}
+.tool #stage {
+  margin-bottom: 14px;
+}
+.tool #response {
+  font-weight: 700;
+  min-height: 22px;
+}
+.tool #outcomes p {
+  background: #eceafc;
+  padding: 12px;
+  border-radius: 8px;
+}
+.tool .tasks a {
+  color: #4330ae;
+}
+.tool #list label {
+  display: flex;
+}
+.tool [hidden] {
+  display: none !important;
+}
+.tool .fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.tool .fields label {
+  min-width: 0;
+}
+.tool #hint {
+  color: #41358a;
+  font-weight: 750;
+}
+.tool pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #13152b;
+  color: #d5ffbd;
+  padding: 14px;
+  border-radius: 9px;
+  font: 14px/1.6 Plex;
+}
+.tool .session a {
+  color: #c4fa93;
+}
+.tool .session {
+  margin-bottom: 30px;
+}
+@media (max-width: 610px) {
+  .tool .fields {
+    grid-template-columns: 1fr;
+  }
+  .tool {
+    padding-block: 24px;
+  }
+  .tool .paths {
+    gap: 10px;
+  }
+  .hero .paths {
+    font-size: 13px;
+    gap: 8px 16px;
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Compare two keyboard interactions · BlindSpot</title>
+    <link rel="stylesheet" href="assets/app.css" />
+    <link rel="stylesheet" href="assets/challenge.css" />
+    <script defer src="assets/compare.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./" class="brand"
+          ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#5043ed" />
+            <g fill="none" stroke="white" stroke-width="2.6">
+              <circle
+                cx="17"
+                cy="17"
+                r="10"
+                stroke-dasharray="47 16"
+                transform="rotate(35 17 17)"
+              />
+              <circle cx="17" cy="17" r="5" />
+            </g>
+            <circle cx="26" cy="10" r="3" fill="#c6ff8a" /></svg
+          >BlindSpot</a
+        >
+        <div class="links">
+          <a href="./">Challenge</a>
+          <a href="workspace.html">Workspace</a
+          ><a href="study.html">Field study</a
+          ><a href="replay.html">Replay lab</a
+          ><a href="audit.html">Benchmarks</a
+          ><a href="studio.html">Repair studio</a>
+        </div>
+        <a class="git" href="https://github.com/ishitark/blindspot-keyboard-lab"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main class="tool">
+      <div class="kicker"><i></i> OPTIONAL STUDY · ABOUT 2 MINUTES</div>
+      <h1>Which list is easier to use?</h1>
+      <section class="tasks" id="intro">
+        <h2>Two versions. One keyboard task.</h2>
+        <p>
+          Try removing one item in each version. We vary the order and reveal
+          the differences after your choice. Use a physical keyboard. There’s no
+          time limit. You can stop at any point.
+        </p>
+        <p>
+          BlindSpot tracks the task outcome, whether Shift+Tab was used, focus
+          after deletion and your choices in this tab only. It never uploads
+          results automatically. You can review a report before deciding whether
+          to share it publicly.
+        </p>
+        <label
+          >Your connection to BlindSpot<select id="role" autocomplete="off">
+            <option value="">Choose one</option>
+            <option>First-time visitor</option>
+            <option>Returning visitor</option>
+            <option>Project author or contributor</option>
+            <option>Prefer not to say</option>
+          </select></label
+        >
+        <button id="begin" class="go" disabled>Start comparison →</button>
+        <a href="./">Return to challenge</a>
+      </section>
+      <section id="round" class="tasks" hidden>
+        <div class="mono" id="stage"></div>
+        <h2 id="goal">Delete “Book a desk” only</h2>
+        <p id="directions">
+          Starting below the list, move backwards with Shift+Tab. Press Enter
+          when the correct Delete button has focus. Keep the pointer away from
+          the rows. If you get stuck, choose “I couldn’t finish”.
+        </p>
+        <div id="list"></div>
+        <button id="start" aria-describedby="directions">
+          Start here <span>Shift + Tab</span>
+        </button>
+        <p id="response" role="status"></p>
+        <button id="advance">I couldn’t finish</button>
+      </section>
+      <section id="choice" class="tasks" hidden>
+        <h2 tabindex="-1">Which version felt easier?</h2>
+        <p>
+          Choose based on your experience. Both successful and incomplete
+          attempts are useful.
+        </p>
+        <div class="paths">
+          <button>Version A</button><button>Version B</button
+          ><button>No difference</button><button>Unsure</button>
+        </div>
+      </section>
+      <section id="done" class="tasks" hidden>
+        <h2 tabindex="-1">Your comparison</h2>
+        <div id="outcomes"></div>
+        <p>
+          The AI patch reveals Delete when a row receives focus. Arriving
+          backwards can skip the button. The full repair keeps Delete visible
+          and moves focus to a remaining task.
+        </p>
+        <label for="result">Your optional report</label
+        ><textarea id="result" rows="9" readonly autocomplete="off"></textarea>
+        <p>
+          Nothing has been sent. Opening GitHub sends this text to GitHub as a
+          draft. Posting it makes your username and report public. Leave out
+          personal details.
+        </p>
+        <button id="copy" class="go">Copy report</button>
+        <button id="draft">Open GitHub draft ↗</button>
+        <p id="status" role="status"></p>
+        <a href="builder.html">Build a check for your own app →</a>
+      </section>
+      <button id="leave" hidden>Discard results and start over</button>
+    </main>
+  </body>
+</html>
