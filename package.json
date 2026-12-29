@@ -11,7 +11,7 @@
     "repair": "node repair.cjs",
     "test:repair": "node repair-test.cjs",
     "build": "esbuild inspector.js --bundle --minify --outfile=docs/assets/inspector.js && node site.cjs",
-    "test:extended": "node inspector-test.cjs && node history-test.mjs && node hover-test.cjs && node extended-test.cjs && node challenge-test.cjs && node adoption-test.cjs"
+    "test:extended": "node inspector-test.cjs && node history-test.mjs && node hover-test.cjs && node extended-test.cjs && node challenge-test.cjs && node adoption-test.cjs && node install-test.cjs"
   },
   "dependencies": {
     "@iqidis/blackboard-mcp": "0.2.4",

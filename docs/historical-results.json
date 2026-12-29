@@ -1,0 +1,163 @@
+[
+  {
+    "repo": "SAP/fundamental-styles",
+    "number": 13,
+    "file": "docs/pages/components/action-bar.md",
+    "base": {
+      "sha": "690852fd01913c5f8659e8b12a266b331cebecaa",
+      "bytes": 4930,
+      "flags": [
+        {
+          "line": 23,
+          "tag": "button"
+        },
+        {
+          "line": 105,
+          "tag": "button"
+        }
+      ]
+    },
+    "head": {
+      "sha": "415697318bb8d5c51ca384d6c48f769b0d4ec9da",
+      "bytes": 4948,
+      "flags": [
+        {
+          "line": 23,
+          "tag": "button"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "mmistakes/minimal-mistakes",
+    "number": 2014,
+    "file": "_includes/masthead.html",
+    "base": {
+      "sha": "5b8a9de8eb24955e8cb8140169514f73dcef47cb",
+      "bytes": 1629,
+      "flags": [
+        {
+          "line": 19,
+          "tag": "button"
+        }
+      ]
+    },
+    "head": {
+      "sha": "fdbc88c8ee6723448258ff2fc45d6707a655b448",
+      "bytes": 1753,
+      "flags": []
+    }
+  },
+  {
+    "repo": "ampproject/amp.dev",
+    "number": 4674,
+    "file": "pages/content/amp-dev/page-experience.html",
+    "base": {
+      "sha": "2a2709e6a95e9294141ce41332240f8921ba1a3d",
+      "bytes": 5552,
+      "flags": [
+        {
+          "line": 134,
+          "tag": "a"
+        }
+      ]
+    },
+    "head": {
+      "sha": "8ea73404cbef397246d54ef82100c9b37a54b310",
+      "bytes": 5599,
+      "flags": []
+    }
+  },
+  {
+    "repo": "OWASP/www--site-theme",
+    "number": 54,
+    "file": "_includes/header.html",
+    "base": {
+      "sha": "1a974d5267bcd2eb29a08387257b686b696757df",
+      "bytes": 5906,
+      "flags": [
+        {
+          "line": 6,
+          "tag": "a"
+        },
+        {
+          "line": 27,
+          "tag": "input"
+        },
+        {
+          "line": 28,
+          "tag": "button"
+        }
+      ]
+    },
+    "head": {
+      "sha": "6ec87f8b5a6cd2968f8a805da9aa97d4a3b50f96",
+      "bytes": 5959,
+      "flags": [
+        {
+          "line": 6,
+          "tag": "a"
+        },
+        {
+          "line": 27,
+          "tag": "input"
+        },
+        {
+          "line": 28,
+          "tag": "button"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "OWASP/www--site-theme",
+    "number": 54,
+    "file": "_includes/social.html",
+    "base": {
+      "sha": "1a974d5267bcd2eb29a08387257b686b696757df",
+      "bytes": 566,
+      "flags": [
+        {
+          "line": 2,
+          "tag": "a"
+        },
+        {
+          "line": 3,
+          "tag": "a"
+        },
+        {
+          "line": 4,
+          "tag": "a"
+        },
+        {
+          "line": 5,
+          "tag": "a"
+        },
+        {
+          "line": 6,
+          "tag": "a"
+        }
+      ]
+    },
+    "head": {
+      "sha": "6ec87f8b5a6cd2968f8a805da9aa97d4a3b50f96",
+      "bytes": 707,
+      "flags": []
+    }
+  },
+  {
+    "repo": "vaadin/expense-manager-demo",
+    "number": 92,
+    "file": "src/expenses-list.html",
+    "base": {
+      "sha": "2d5a3c63ecaf5cfa1e806aad9216b1575370f059",
+      "bytes": 6414,
+      "flags": []
+    },
+    "head": {
+      "sha": "57e186684552e3f26e2310c9da5f4fff5b530dc5",
+      "bytes": 6439,
+      "flags": []
+    }
+  }
+]

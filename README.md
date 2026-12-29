@@ -14,9 +14,18 @@ Choose **Start here** and press Shift+Tab twice. Switch to **Full repair**, choo
 
 | What you need | Start here | What you get |
 | --- | --- | --- |
+| Check static HTML on pull requests | [Configure GitHub Actions](https://ishitark.github.io/blindspot-keyboard-lab/install.html) | Line annotations without running page scripts |
 | Check a change before merging | [Build a Playwright check](https://ishitark.github.io/blindspot-keyboard-lab/builder.html) | A local Node.js module for your own selectors |
 | Compare two interactions without seeing the labels first | [Try both lists](https://ishitark.github.io/blindspot-keyboard-lab/compare.html) | A private, discardable report that includes incomplete attempts |
 | Review a static page | [Inspect HTML](https://ishitark.github.io/blindspot-keyboard-lab/workspace.html) | A reviewable edit and a copy you can retest |
+
+### Add a review to GitHub Actions
+
+[Download the starter workflow](docs/blindspot.yml) or [choose a file in the installer](https://ishitark.github.io/blindspot-keyboard-lab/install.html). Save it under `.github/workflows/blindspot.yml` and set `file` to an existing UTF-8 HTML file in your checkout. The pinned action uses Node on the Ubuntu runner. It requires no npm install, API key or browser. Normal runner limits apply.
+
+For a local preview in this repository, run `node scan.cjs examples/broken.html`. Add `--strict` to return exit code 1 on findings. Bad input returns 2. The action defaults to warnings, annotates the first 20 and exposes the total as `findings`. It reads one regular file up to 500,000 bytes and skips execution of scripts. Use the Playwright builder for runtime behavior.
+
+[Review six historical files](https://ishitark.github.io/blindspot-keyboard-lab/install.html#proof). In five selected merged changes, eight accessible-name warnings disappeared across four files. Two files showed no change. These are retrospective checks of real code, not installs by those projects.
 
 ### Run your first check
 

@@ -18,12 +18,12 @@ jobs:
         run: node scan-test.cjs
       - name: Review a broken example without blocking
         id: advisory
-        uses: ./
+        uses: ishitark/blindspot-keyboard-lab@df792ac9aa9814c8a9d30bfd246039626568fa67
         with:
           file: examples/broken.html
       - name: Enforce a clean example
         id: strict
-        uses: ./
+        uses: ishitark/blindspot-keyboard-lab@df792ac9aa9814c8a9d30bfd246039626568fa67
         with:
           file: examples/fixed.html
           fail-on-findings: 'true'

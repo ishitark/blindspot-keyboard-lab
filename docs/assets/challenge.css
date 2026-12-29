@@ -628,3 +628,30 @@ body :focus-visible {
     gap: 8px 16px;
   }
 }
+.tool .pairs details {
+  border-top: 1px solid #ffffff38;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.tool .pairs summary b {
+  float: right;
+  color: #fff;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+.tool .pairs summary {
+  padding: 4px 0;
+}
+.tool summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.tool .pairs p {
+  margin: 10px 0;
+}
+.tool #warning {
+  color: #8d1630;
+}
+.tool #proof {
+  scroll-margin-top: 15px;
+}

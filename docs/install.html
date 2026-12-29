@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GitHub Actions accessibility check · BlindSpot</title>
+    <link rel="stylesheet" href="assets/app.css" />
+    <link rel="stylesheet" href="assets/challenge.css" />
+    <script defer src="assets/install.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./" class="brand"
+          ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#5043ed" />
+            <g fill="none" stroke="white" stroke-width="2.6">
+              <circle
+                cx="17"
+                cy="17"
+                r="10"
+                stroke-dasharray="47 16"
+                transform="rotate(35 17 17)"
+              />
+              <circle cx="17" cy="17" r="5" />
+            </g>
+            <circle cx="26" cy="10" r="3" fill="#c6ff8a" /></svg
+          >BlindSpot</a
+        >
+        <div class="links">
+          <a href="./">Challenge</a>
+          <a href="workspace.html">Workspace</a
+          ><a href="study.html">Field study</a
+          ><a href="replay.html">Replay lab</a
+          ><a href="audit.html">Benchmarks</a
+          ><a href="studio.html">Repair studio</a>
+        </div>
+        <a class="git" href="https://github.com/ishitark/blindspot-keyboard-lab"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main class="tool">
+      <div class="kicker"><i></i> GITHUB ACTIONS · HTML REVIEW</div>
+      <h1>Catch missing labels before merge.</h1>
+      <section class="tasks">
+        <h2>Add a check to pull requests</h2>
+        <p>
+          Choose one HTML file from your repository. The action reads it as text
+          on the runner. It never executes the page or sends the markup to
+          BlindSpot.
+        </p>
+        <label for="file">File path from the repository root</label>
+        <input
+          id="file"
+          value="index.html"
+          autocomplete="off"
+          maxlength="180"
+        />
+        <label for="policy">When the scanner finds a problem</label>
+        <select id="policy">
+          <option value="false">Warn and continue</option>
+          <option value="true">Fail the check</option>
+        </select>
+        <p id="warning" role="status"></p>
+        <label for="workflow">Save as .github/workflows/blindspot.yml</label>
+        <textarea
+          id="workflow"
+          rows="12"
+          readonly
+          spellcheck="false"
+        ></textarea>
+        <button class="go" id="download">Download workflow ↓</button>
+        <button id="copy">Copy YAML</button>
+        <p id="status" role="status"></p>
+        <details>
+          <summary>What will happen on the next pull request?</summary>
+          <p>
+            GitHub checks out the proposed changes with read-only repository
+            permissions. A pinned BlindSpot version annotates up to 20 findings
+            and outputs the full count. Start with warnings. Switch to blocking
+            once existing findings are resolved.
+          </p>
+          <p>
+            Use a regular UTF-8 HTML file up to 500,000 bytes. A missing or
+            unreadable file fails even in advisory mode. The action needs no API
+            key or npm install. Your repository’s normal GitHub Actions usage
+            limits apply.
+          </p>
+        </details>
+      </section>
+      <section class="session" id="proof">
+        <div class="mono">HISTORICAL CHECK · FIVE PROJECTS</div>
+        <h2>Would it have caught the change?</h2>
+        <p>
+          We compared six source files from five merged pull requests. The
+          inspector flagged 12 possible missing names before the changes and
+          four afterward. Eight warnings disappeared across four files. Two
+          files showed no change.
+        </p>
+        <p>
+          Expand a row to inspect the original revisions. Counts cover
+          accessible-name warnings only.
+        </p>
+        <div class="pairs">
+          <details>
+            <summary>
+              SAP/fundamental-styles · action-bar.md <b>2 → 1</b>
+            </summary>
+            <p>
+              The back button gained a label. A separate button on line 23
+              remained flagged. This was an HTML example inside Markdown,
+              scanned as text for this experiment. The action accepts HTML files
+              only.
+            </p>
+            <a href="https://github.com/SAP/fundamental-styles/pull/13"
+              >Change #13 ↗</a
+            >
+            <p>
+              <a
+                href="https://github.com/SAP/fundamental-styles/blob/690852fd01913c5f8659e8b12a266b331cebecaa/docs/pages/components/action-bar.md"
+                >Before ↗</a
+              >
+              · Flagged lines 23, 105
+            </p>
+            <p>
+              <a
+                href="https://github.com/SAP/fundamental-styles/blob/415697318bb8d5c51ca384d6c48f769b0d4ec9da/docs/pages/components/action-bar.md"
+                >After ↗</a
+              >
+              · Flagged lines 23
+            </p>
+          </details>
+          <details>
+            <summary>
+              mmistakes/minimal-mistakes · masthead.html <b>1 → 0</b>
+            </summary>
+            <p>
+              A visually hidden text label was added inside the search button.
+            </p>
+            <a href="https://github.com/mmistakes/minimal-mistakes/pull/2014"
+              >Change #2014 ↗</a
+            >
+            <p>
+              <a
+                href="https://github.com/mmistakes/minimal-mistakes/blob/5b8a9de8eb24955e8cb8140169514f73dcef47cb/_includes/masthead.html"
+                >Before ↗</a
+              >
+              · Flagged lines 19
+            </p>
+            <p>
+              <a
+                href="https://github.com/mmistakes/minimal-mistakes/blob/fdbc88c8ee6723448258ff2fc45d6707a655b448/_includes/masthead.html"
+                >After ↗</a
+              >
+              · Flagged lines none
+            </p>
+          </details>
+          <details>
+            <summary>
+              ampproject/amp.dev · page-experience.html <b>1 → 0</b>
+            </summary>
+            <p>
+              The scroll-to-top link gained a template-based label. The scanner
+              sees the attribute but cannot check its translated value.
+            </p>
+            <a href="https://github.com/ampproject/amp.dev/pull/4674"
+              >Change #4674 ↗</a
+            >
+            <p>
+              <a
+                href="https://github.com/ampproject/amp.dev/blob/2a2709e6a95e9294141ce41332240f8921ba1a3d/pages/content/amp-dev/page-experience.html"
+                >Before ↗</a
+              >
+              · Flagged lines 134
+            </p>
+            <p>
+              <a
+                href="https://github.com/ampproject/amp.dev/blob/8ea73404cbef397246d54ef82100c9b37a54b310/pages/content/amp-dev/page-experience.html"
+                >After ↗</a
+              >
+              · Flagged lines none
+            </p>
+          </details>
+          <details>
+            <summary>OWASP/www--site-theme · header.html <b>3 → 3</b></summary>
+            <p>
+              The edited controls were built from JavaScript strings. The parser
+              skipped them. Three existing flags elsewhere remained.
+            </p>
+            <a href="https://github.com/OWASP/www--site-theme/pull/54"
+              >Change #54 ↗</a
+            >
+            <p>
+              <a
+                href="https://github.com/OWASP/www--site-theme/blob/1a974d5267bcd2eb29a08387257b686b696757df/_includes/header.html"
+                >Before ↗</a
+              >
+              · Flagged lines 6, 27, 28
+            </p>
+            <p>
+              <a
+                href="https://github.com/OWASP/www--site-theme/blob/6ec87f8b5a6cd2968f8a805da9aa97d4a3b50f96/_includes/header.html"
+                >After ↗</a
+              >
+              · Flagged lines 6, 27, 28
+            </p>
+          </details>
+          <details>
+            <summary>OWASP/www--site-theme · social.html <b>5 → 0</b></summary>
+            <p>
+              Five icon links gained names. The scanner no longer flagged those
+              lines.
+            </p>
+            <a href="https://github.com/OWASP/www--site-theme/pull/54"
+              >Change #54 ↗</a
+            >
+            <p>
+              <a
+                href="https://github.com/OWASP/www--site-theme/blob/1a974d5267bcd2eb29a08387257b686b696757df/_includes/social.html"
+                >Before ↗</a
+              >
+              · Flagged lines 2, 3, 4, 5, 6
+            </p>
+            <p>
+              <a
+                href="https://github.com/OWASP/www--site-theme/blob/6ec87f8b5a6cd2968f8a805da9aa97d4a3b50f96/_includes/social.html"
+                >After ↗</a
+              >
+              · Flagged lines none
+            </p>
+          </details>
+          <details>
+            <summary>
+              vaadin/expense-manager-demo · expenses-list.html <b>0 → 0</b>
+            </summary>
+            <p>
+              The edited button was inside a template. The static scan did not
+              see the change. Zero flags here is not proof of accessibility.
+            </p>
+            <a href="https://github.com/vaadin/expense-manager-demo/pull/92"
+              >Change #92 ↗</a
+            >
+            <p>
+              <a
+                href="https://github.com/vaadin/expense-manager-demo/blob/2d5a3c63ecaf5cfa1e806aad9216b1575370f059/src/expenses-list.html"
+                >Before ↗</a
+              >
+              · Flagged lines none
+            </p>
+            <p>
+              <a
+                href="https://github.com/vaadin/expense-manager-demo/blob/57e186684552e3f26e2310c9da5f4fff5b530dc5/src/expenses-list.html"
+                >After ↗</a
+              >
+              · Flagged lines none
+            </p>
+          </details>
+        </div>
+        <p>
+          We selected changes about labeling controls, so these counts cannot
+          estimate accuracy or prevalence. We scanned source text, not rendered
+          applications. The projects did not participate in this test. This is
+          evidence about past code changes, not BlindSpot adoption.
+        </p>
+        <div class="paths">
+          <a href="historical-results.json">Inspect raw results ↗</a
+          ><a
+            href="https://github.com/ishitark/blindspot-keyboard-lab/blob/main/research/README.md"
+            >Reproduce the check ↗</a
+          >
+        </div>
+      </section>
+      <section class="session">
+        <h2>Need to check behavior?</h2>
+        <p>
+          A named button can still be skipped. Use the Playwright builder to
+          test the actual focus order of a running interface.
+        </p>
+        <div class="paths">
+          <a href="builder.html">Build a browser check →</a
+          ><a
+            href="https://github.com/ishitark/blindspot-keyboard-lab/issues/new?template=test-builder.yml"
+            >Report a project run or blocker ↗</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

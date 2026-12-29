@@ -1,0 +1,15 @@
+name: BlindSpot HTML review
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  keyboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ishitark/blindspot-keyboard-lab@df792ac9aa9814c8a9d30bfd246039626568fa67
+        with:
+          file: 'index.html'
+          fail-on-findings: 'false'

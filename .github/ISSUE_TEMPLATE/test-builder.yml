@@ -1,4 +1,4 @@
-name: Playwright test builder feedback
+name: Test builder or GitHub Actions feedback
 description: Record an actual test run or a blocker. You can leave out project details.
 title: "[Test builder] "
 body:
@@ -25,6 +25,8 @@ body:
         - I ran the built-in example only
         - I ran a custom check on a separate test page
         - I added the check to a project test suite
+        - I ran the GitHub Action on my project
+        - I could not install the GitHub Action
     validations:
       required: true
   - type: textarea
