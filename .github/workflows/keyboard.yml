@@ -14,6 +14,23 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Test the standalone scanner
+        run: node scan-test.cjs
+      - name: Review a broken example without blocking
+        id: advisory
+        uses: ./
+        with:
+          file: examples/broken.html
+      - name: Enforce a clean example
+        id: strict
+        uses: ./
+        with:
+          file: examples/fixed.html
+          fail-on-findings: 'true'
+      - name: Check the action outputs
+        run: |
+          test "${{ steps.advisory.outputs.findings }}" = 1
+          test "${{ steps.strict.outputs.findings }}" = 0
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm test && npm run verify

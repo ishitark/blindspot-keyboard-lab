@@ -1,0 +1,22 @@
+name: BlindSpot HTML review
+description: Review a local HTML file for keyboard and accessible-name issues without running its scripts.
+inputs:
+  file:
+    description: Path to a UTF-8 HTML file relative to the checked-out repository
+    required: true
+  fail-on-findings:
+    description: Set to true to fail the job for any finding. Defaults to advisory.
+    default: 'false'
+outputs:
+  findings:
+    description: Number of static review findings
+    value: ${{ steps.review.outputs.findings }}
+runs:
+  using: composite
+  steps:
+    - id: review
+      shell: bash
+      env:
+        REVIEW_FILE: ${{ inputs.file }}
+        REVIEW_STRICT: ${{ inputs.fail-on-findings }}
+      run: node "$GITHUB_ACTION_PATH/scan.cjs"
